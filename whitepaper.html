@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bridging the Pipeline | People Business Whitepaper 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  /* ================================================================
+     DESIGN TOKENS
+     ================================================================ */
+  :root {
+    --ink:        #0A1F3D;   /* deep navy - primary */
+    --ink-soft:   #1B355E;
+    --ink-mute:   #4A6385;
+    --gold:       #C9A961;   /* signature gold */
+    --gold-soft:  #E8D9B0;
+    --gold-pale:  #F6EFDC;
+    --cream:      #FAF6EC;   /* page background accent */
+    --paper:      #FFFFFF;
+    --line:       #E4DCC4;
+    --line-soft:  #EFE9D8;
+    --rust:       #B8593A;   /* alert / vulnerability */
+    --teal:       #2C7A6B;   /* positive / strength */
+    --slate:      #5C6677;
+    --text:       #1A2A44;
+    --muted:      #6E7A91;
+    --shadow:     0 1px 2px rgba(10,31,61,0.06), 0 8px 24px rgba(10,31,61,0.04);
+
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans:  'Inter', -apple-system, system-ui, sans-serif;
+    --mono:  'JetBrains Mono', Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--sans);
+    color: var(--text);
+    background: #E5E1D6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ================================================================
+     A4 PAGE FRAME
+     ================================================================ */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 12mm auto;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(10,31,61,0.18), 0 0 0 1px rgba(10,31,61,0.04);
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .page-inner {
+    position: absolute;
+    inset: 0;
+    padding: 18mm 16mm 16mm 16mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header bar (running) */
+  .runhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 4mm;
+    border-bottom: 1px solid var(--line);
+  }
+  .runhead .brand {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+  }
+  .runhead .brand .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-right: 6px;
+    transform: translateY(-1px);
+  }
+
+  /* Footer */
+  .runfoot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 4mm;
+    border-top: 1px solid var(--line);
+  }
+  .runfoot .pgnum {
+    font-family: var(--serif);
+    font-size: 11pt;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-transform: none;
+    font-weight: 500;
+  }
+  .runfoot .pgnum em {
+    color: var(--gold);
+    font-style: normal;
+    margin: 0 6px;
+  }
+
+  /* ================================================================
+     TYPOGRAPHY
+     ================================================================ */
+  h1, h2, h3, h4 { margin: 0; font-family: var(--serif); color: var(--ink); font-weight: 600; }
+  h1 { font-size: 36pt; line-height: 1.05; letter-spacing: -0.01em; }
+  h2 { font-size: 22pt; line-height: 1.15; letter-spacing: -0.005em; font-weight: 700; }
+  h3 { font-size: 14pt; line-height: 1.25; font-weight: 600; }
+  h4 { font-size: 11pt; line-height: 1.3; font-family: var(--sans); font-weight: 600; letter-spacing: 0.02em; }
+  p  { font-size: 10pt; line-height: 1.55; margin: 0 0 8pt 0; color: var(--text); }
+  .lead { font-size: 11pt; line-height: 1.6; color: var(--ink-soft); }
+  .small { font-size: 8.5pt; line-height: 1.45; color: var(--muted); }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 28px; height: 1.5px;
+    background: var(--gold);
+  }
+
+  .section-num {
+    font-family: var(--serif);
+    font-size: 10pt;
+    color: var(--gold);
+    font-style: italic;
+    letter-spacing: 0.08em;
+  }
+
+  .rule-gold { height: 2px; width: 48px; background: var(--gold); border: 0; margin: 6mm 0; }
+  .rule-thin { height: 1px; background: var(--line); border: 0; margin: 4mm 0; }
+
+  strong { color: var(--ink); font-weight: 600; }
+
+  ul, ol { padding-left: 18px; margin: 0 0 8pt 0; }
+  li { font-size: 10pt; line-height: 1.55; margin-bottom: 4pt; }
+
+  /* ================================================================
+     COMPONENTS
+     ================================================================ */
+  .stat-card {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 5mm 6mm;
+    border-radius: 1px;
+  }
+  .stat-card .stat-num {
+    font-family: var(--serif);
+    font-size: 28pt;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .stat-card .stat-label {
+    font-size: 8.5pt;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-top: 4pt;
+    font-weight: 500;
+  }
+
+  .pill {
+    display: inline-block;
+    font-size: 8pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: var(--gold-pale);
+    color: var(--ink);
+  }
+  .pill.alert { background: #F4DDD4; color: var(--rust); }
+  .pill.good { background: #D9EAE4; color: var(--teal); }
+
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  table.data th, table.data td {
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  table.data thead th {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    border-bottom: none;
+  }
+  table.data tbody tr:last-child td { border-bottom: none; }
+  table.data tbody tr:nth-child(even) td { background: var(--cream); }
+
+  .callout {
+    background: var(--ink);
+    color: #fff;
+    padding: 7mm 8mm;
+    border-radius: 2px;
+    position: relative;
+  }
+  .callout::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0;
+    width: 4px; height: 100%;
+    background: var(--gold);
+  }
+  .callout p { color: #DCE3EE; }
+  .callout h3 { color: #fff; }
+
+  .badge-num {
+    width: 32px; height: 32px;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 14pt;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; }
+
+  .corner-mark {
+    position: absolute;
+    top: 6mm; right: 6mm;
+    font-family: var(--mono);
+    font-size: 7pt;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+  }
+
+  /* ================================================================
+     PAGE 1 — COVER
+     ================================================================ */
+  .cover {
+    background:
+      radial-gradient(ellipse at 75% 15%, rgba(201,169,97,0.18) 0%, transparent 55%),
+      linear-gradient(160deg, #07182E 0%, #0A1F3D 45%, #102A4E 100%);
+    color: #fff;
+    overflow: hidden;
+  }
+  .cover .page-inner { padding: 16mm 16mm 14mm 16mm; }
+  .cover-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 30mm 30mm;
+    pointer-events: none;
+  }
+  .cover-blob {
+    position: absolute;
+    width: 480px; height: 480px;
+    right: -120px; top: -120px;
+    background: radial-gradient(circle, rgba(201,169,97,0.32) 0%, rgba(201,169,97,0) 65%);
+    pointer-events: none;
+  }
+  .cover-runhead {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    position: relative; z-index: 2;
+  }
+  .cover-runhead .brand { color: #fff; font-weight: 600; }
+  .cover-title {
+    margin-top: auto;
+    position: relative; z-index: 2;
+  }
+  .cover h1 {
+    font-size: 60pt;
+    color: #fff;
+    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    max-width: 165mm;
+  }
+  .cover h1 .accent { color: var(--gold); font-style: italic; font-weight: 500; }
+  .cover .sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18pt;
+    color: rgba(255,255,255,0.85);
+    margin-top: 6mm;
+    font-weight: 400;
+    max-width: 140mm;
+    line-height: 1.3;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 14mm;
+    padding-top: 6mm;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    position: relative; z-index: 2;
+  }
+  .cover-meta .item { font-size: 8.5pt; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+  .cover-meta .item strong { color: #fff; display: block; font-size: 11pt; letter-spacing: 0.1em; margin-top: 4pt; font-weight: 500; }
+  .cover-edition {
+    position: absolute;
+    left: 16mm; top: 50%;
+    transform: rotate(-90deg) translateX(50%);
+    transform-origin: left center;
+    font-family: var(--mono);
+    font-size: 8pt;
+    letter-spacing: 0.4em;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+  }
+  .cover-stat-strip {
+    position: absolute;
+    left: 16mm; right: 16mm; bottom: 60mm;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 8mm;
+    z-index: 2;
+  }
+  .cover-stat .num {
+    font-family: var(--serif);
+    font-size: 30pt;
+    color: var(--gold);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .cover-stat .lbl {
+    font-size: 8pt;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4pt;
+  }
+
+  /* ================================================================
+     CHARTS
+     ================================================================ */
+  .chart-title {
+    font-family: var(--sans);
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 4mm;
+  }
+
+  /* Donut legend */
+  .legend { display: flex; flex-direction: column; gap: 6pt; font-size: 9pt; }
+  .legend .row { display: flex; align-items: center; gap: 8pt; }
+  .legend .sw { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+  .legend .lbl { flex: 1; color: var(--text); }
+  .legend .val { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* Bars */
+  .bar-row { display: grid; grid-template-columns: 60mm 1fr 18mm; align-items: center; gap: 4mm; padding: 4pt 0; }
+  .bar-row .name { font-size: 9pt; color: var(--text); }
+  .bar-row .track { background: var(--line-soft); height: 8px; border-radius: 100px; overflow: hidden; }
+  .bar-row .fill { height: 100%; background: linear-gradient(90deg, var(--ink), var(--ink-soft)); border-radius: 100px; }
+  .bar-row .fill.gold { background: linear-gradient(90deg, var(--gold), #B8964F); }
+  .bar-row .fill.rust { background: linear-gradient(90deg, var(--rust), #8E4128); }
+  .bar-row .fill.teal { background: linear-gradient(90deg, var(--teal), #1F5C50); }
+  .bar-row .val { font-size: 9pt; color: var(--ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Print */
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+    @page { size: A4; margin: 0; }
+  }
+
+  /* Screen-only print hint */
+  .print-hint {
+    position: fixed; right: 14px; bottom: 14px;
+    background: var(--ink); color: #fff;
+    padding: 8px 14px; border-radius: 100px;
+    font-family: var(--sans); font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 100;
+  }
+  @media print { .print-hint { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="print-hint">Tip: Print → Save as PDF (A4)</div>
+
+<!-- ================================================================
+     PAGE 1 — COVER
+     ================================================================ -->
+<section class="page cover">
+  <div class="cover-grid"></div>
+  <div class="cover-blob"></div>
+  <div class="cover-edition">Whitepaper · Edition 01 · 2026</div>
+
+  <div class="page-inner">
+    <div class="cover-runhead">
+      <span class="brand"><span style="color:var(--gold);">●</span>&nbsp;&nbsp;PEOPLE BUSINESS</span>
+      <span>India · Leadership Research</span>
+    </div>
+
+    <div class="cover-stat-strip">
+      <div class="cover-stat">
+        <div class="num">8</div>
+        <div class="lbl">Industries Assessed</div>
+      </div>
+      <div class="cover-stat">
+        <div class="num">3</div>
+        <div class="lbl">Leadership Levels</div>
+      </div>
+      <div class="cover-stat">
+        <div class="num">10</div>
+        <div class="lbl">Core Competencies</div>
+      </div>
+    </div>
+
+    <div class="cover-title">
+      <div style="font-family: var(--serif); font-style: italic; font-size: 14pt; color: var(--gold); margin-bottom: 8mm; letter-spacing: 0.04em;">
+        India Leadership Pipeline Report
+      </div>
+      <h1>Bridging<br/>the <span class="accent">Pipeline</span></h1>
+      <div class="sub">What India's leadership data really reveals about succession, readiness and the gap that defines the next decade.</div>
+
+      <div class="cover-meta">
+        <div class="item">Published<strong>May 2026</strong></div>
+        <div class="item">Format<strong>Research Whitepaper</strong></div>
+        <div class="item">Sample<strong>Cross-Industry · Pan India</strong></div>
+        <div class="item" style="text-align:right;">© 2026<strong>People Business</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 2 — TABLE OF CONTENTS
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>Bridging the Pipeline · 2026</span>
+    </div>
+
+    <div style="margin-top: 14mm;">
+      <span class="eyebrow">Contents</span>
+      <h2 style="margin-top: 8mm; font-size: 32pt;">Inside this<br/><em style="font-style: italic; color: var(--gold); font-weight: 500;">Whitepaper</em></h2>
+      <hr class="rule-gold" />
+      <p class="lead" style="max-width: 150mm;">
+        A structured, level-by-level and industry-by-industry view of India's leadership readiness — built on competency-level evidence rather than tenure or title.
+      </p>
+    </div>
+
+    <div style="margin-top: 12mm; display: flex; flex-direction: column; gap: 0;">
+      <!-- TOC items -->
+      <!-- Item template -->
+      <!-- 1 -->
+      <div class="toc-item">
+        <span class="toc-num">01</span>
+        <span class="toc-title">Executive Summary</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">03</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">02</span>
+        <span class="toc-title">Introduction &amp; Context</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">04 — 05</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">03</span>
+        <span class="toc-title">Research Methodology &amp; Framework</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">06</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">04</span>
+        <span class="toc-title">Key Insights — Senior Level</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">07</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">05</span>
+        <span class="toc-title">Key Insights — Middle Level</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">08</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">06</span>
+        <span class="toc-title">Key Insights — Junior Level</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">09</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">07</span>
+        <span class="toc-title">Industry × Competency Analysis</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">10</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">08</span>
+        <span class="toc-title">Strategic Takeaways</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">11 — 12</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">09</span>
+        <span class="toc-title">About People Business</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">13</span>
+      </div>
+    </div>
+
+    <style>
+      .toc-item {
+        display: flex; align-items: baseline; gap: 8mm;
+        padding: 6mm 0;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .toc-item:first-of-type { border-top: 1px solid var(--line-soft); }
+      .toc-num {
+        font-family: var(--serif);
+        font-size: 18pt;
+        font-weight: 500;
+        color: var(--gold);
+        font-style: italic;
+        width: 18mm;
+      }
+      .toc-title {
+        font-family: var(--serif);
+        font-size: 14pt;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .toc-dots {
+        flex: 1;
+        border-bottom: 1.5px dotted var(--line);
+        transform: translateY(-3pt);
+      }
+      .toc-page {
+        font-family: var(--sans);
+        font-size: 10pt;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+      }
+    </style>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">02 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 3 — EXECUTIVE SUMMARY
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>Executive Summary</span>
+    </div>
+
+    <div style="margin-top: 8mm;">
+      <span class="eyebrow">Section 01</span>
+      <h2 style="margin-top: 5mm;">Executive<br/>Summary</h2>
+      <hr class="rule-gold" />
+    </div>
+
+    <div style="display:grid; grid-template-columns: 60mm 1fr; gap: 8mm; margin-top: 4mm;">
+
+      <!-- Left rail: stat highlights -->
+      <div style="display:flex; flex-direction:column; gap: 4mm;">
+        <div class="stat-card">
+          <div class="stat-num">6.5<span style="font-size:16pt; color: var(--gold);">%</span></div>
+          <div class="stat-label">Senior Leaders Ready Now</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">64.1<span style="font-size:16pt; color: var(--gold);">%</span></div>
+          <div class="stat-label">Stay in Current Role</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">14<span style="font-size:16pt; color: var(--gold);">pts</span></div>
+          <div class="stat-label">Drop in High Potential<br/>Junior → Middle</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">±4.0<span style="font-size:16pt; color: var(--gold);">%</span></div>
+          <div class="stat-label">Margin of Error · 95% CI</div>
+        </div>
+      </div>
+
+      <!-- Right column: bullet narrative -->
+      <div>
+        <p class="lead" style="margin-bottom: 6mm;">India's leadership pipeline is strong at entry, fragile at the middle, and severely constrained at the top. The findings below are statistically validated at 95% confidence.</p>
+
+        <div class="exec-bullet">
+          <h4>Senior succession is severely constrained</h4>
+          <p>Only <strong>6.5%</strong> of Senior leaders are Ready Now. A combined <strong>29.4%</strong> sit within a 2–3 year development window. <strong>64.1%</strong> are flagged Stay in Current Role — most acutely in Manufacturing &amp; Mobility (86.2%), Pharma &amp; Healthcare (82.4%) and IT &amp; Technology (74.5%).</p>
+        </div>
+
+        <div class="exec-bullet">
+          <h4>Leading Change &amp; Digital Mindset are structural gaps</h4>
+          <p>Both rank at or near the bottom at <em>every</em> level — these are not entry-level shortfalls that resolve through tenure.</p>
+        </div>
+
+        <div class="exec-bullet">
+          <h4>The pipeline narrows sharply at the first managerial transition</h4>
+          <p>High Potential drops from <strong>54.4%</strong> (Junior) to <strong>40.0%</strong> (Middle); Low Potential rises from <strong>8.6%</strong> to <strong>28.7%</strong>.</p>
+        </div>
+
+        <div class="exec-bullet">
+          <h4>Skill profiles invert with seniority</h4>
+          <p>Business Acumen declines (3.87 → 2.86 → 2.82) while People Leadership improves (2.53 → 2.79 → 3.11). Senior development must rebuild commercial orientation, not only people-management.</p>
+        </div>
+
+        <div class="exec-bullet">
+          <h4>People Leadership remains underdeveloped pipeline-wide</h4>
+          <p>Even where it improves with seniority, People Leadership remains below strength thresholds in Energy (2.57), Education (2.43) and BFSI (2.65).</p>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .exec-bullet { padding: 4mm 0; border-bottom: 1px solid var(--line-soft); }
+      .exec-bullet:last-of-type { border-bottom: none; }
+      .exec-bullet h4 { color: var(--ink); margin-bottom: 4pt; font-size: 10.5pt; }
+      .exec-bullet h4::before { content: "■"; color: var(--gold); margin-right: 8px; font-size: 9pt; }
+      .exec-bullet p { margin: 0; font-size: 9.5pt; color: var(--ink-mute); }
+    </style>
+
+    <div class="callout" style="margin-top: 6mm;">
+      <h3 style="font-size: 12pt; margin-bottom: 4pt;">Statistical Confidence</h3>
+      <p style="font-size: 9pt; margin: 0;">Findings are validated at <strong style="color: var(--gold);">95% confidence</strong> with a margin of error of <strong style="color: var(--gold);">±4.0%</strong> — mathematically confirming the loss of High Potential talent at middle level, the inversion from Business Acumen to People Leadership at senior level, and the persistent gap in Leading Change and Digital Mindset across all levels.</p>
+    </div>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">03 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 4 — INTRODUCTION & CONTEXT (PART 1)
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>Introduction &amp; Context · Part 1 of 2</span>
+    </div>
+
+    <div style="margin-top: 8mm;">
+      <span class="eyebrow">Section 02</span>
+      <h2 style="margin-top: 5mm;">Why Succession Planning<br/>— and Why <em style="color: var(--gold); font-style: italic;">Now?</em></h2>
+      <hr class="rule-gold" />
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm;">
+      <div>
+        <p>Every organisation depends on leadership continuity. Yet across the world — and acutely across India — the systems meant to ensure that continuity are either underdeveloped or absent. Roles change hands under pressure. Decisions get made reactively. Talent that could have been developed gets overlooked until it is too late.</p>
+
+        <p>Succession planning exists to prevent exactly this. It is the practice of systematically identifying and developing talent to fill critical leadership roles — <strong>before the need becomes urgent</strong>. It is not a reactive measure. It is a strategic discipline that determines whether an organisation can sustain performance through leadership transitions.</p>
+
+        <h3 style="margin-top: 6mm; font-size: 12pt;">At the global level</h3>
+        <p style="margin-top: 2mm;">Research consistently shows that organisations without structured succession practices face higher leadership turnover costs, longer role vacancy periods, and measurable declines in performance during transitions. The World Economic Forum has identified leadership pipeline gaps as a primary risk to organisational resilience.</p>
+
+        <h3 style="margin-top: 6mm; font-size: 12pt;">At the India level</h3>
+        <p style="margin-top: 2mm;">India is in the midst of an unprecedented growth cycle, projected to become the world's third-largest economy by 2027. Yet the supply of experienced senior leaders has not kept pace with demand.</p>
+      </div>
+
+      <div>
+        <div class="callout" style="margin-bottom: 6mm;">
+          <div class="eyebrow" style="color: var(--gold); margin-bottom: 4mm;">Indian Context</div>
+          <p style="font-size: 11pt; line-height: 1.5; color: #fff; margin: 0;">A 2023 SHRM India study found that <strong style="color: var(--gold);">over 60%</strong> of Indian organisations do not have a formal succession planning process in place — and among those that do, <strong style="color: var(--gold);">fewer than a third</strong> have extended it beyond the C-suite.</p>
+        </div>
+
+        <h3 style="font-size: 12pt;">The build-or-buy question</h3>
+        <p style="margin-top: 2mm;">Most organisations face a recurring decision: develop leaders from within, or hire from outside. External hiring offers speed — but introduces compounding risks: cultural misalignment, longer effectiveness curves, and dependency on a constrained external supply.</p>
+        <p>Building from within demands time and deliberate investment. In return, it delivers long-term strategic alignment, talent continuity across transitions, and meaningful reduction in succession risk.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 6mm;">
+          <div style="background: var(--cream); padding: 5mm; border-top: 2px solid var(--rust);">
+            <div class="pill alert" style="margin-bottom: 3mm;">Buy</div>
+            <div style="font-family: var(--serif); font-size: 11pt; color: var(--ink); font-weight: 600; line-height: 1.3;">Speed, with compounding risk</div>
+            <p class="small" style="margin-top: 3mm;">Cultural friction · longer effectiveness curves · external supply constraints</p>
+          </div>
+          <div style="background: var(--cream); padding: 5mm; border-top: 2px solid var(--teal);">
+            <div class="pill good" style="margin-bottom: 3mm;">Build</div>
+            <div style="font-family: var(--serif); font-size: 11pt; color: var(--ink); font-weight: 600; line-height: 1.3;">Time, with strategic dividend</div>
+            <p class="small" style="margin-top: 3mm;">Alignment · continuity · institutional knowledge protection</p>
+          </div>
+        </div>
+
+        <p style="margin-top: 6mm; font-style: italic; color: var(--ink-soft); border-left: 2px solid var(--gold); padding-left: 5mm;">The data in the pages that follow makes the case for building — not in the abstract, but with specificity. Sector by sector. Level by level. Competency by competency.</p>
+      </div>
+    </div>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">04 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 5 — INTRODUCTION & CONTEXT (PART 2)
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>Introduction &amp; Context · Part 2 of 2</span>
+    </div>
+
+    <div style="margin-top: 8mm;">
+      <span class="eyebrow">The Driving Question</span>
+    </div>
+
+    <!-- Hero question -->
+    <div style="margin-top: 6mm; padding: 8mm 10mm; background: linear-gradient(135deg, var(--cream), var(--gold-pale)); border-left: 4px solid var(--gold); position: relative;">
+      <div style="font-family: var(--serif); font-size: 80pt; color: var(--gold); line-height: 0.6; position: absolute; top: 8mm; left: 6mm; opacity: 0.4;">"</div>
+      <div style="padding-left: 18mm;">
+        <p style="font-family: var(--serif); font-size: 22pt; color: var(--ink); font-weight: 500; line-height: 1.25; font-style: italic; margin: 0;">How prepared are organisations in India to fill their leadership roles from within?</p>
+      </div>
+    </div>
+
+    <!-- Scope strip: industries + levels -->
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 8mm; margin-top: 8mm;">
+      <div>
+        <h4 style="text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); font-size: 8.5pt; margin-bottom: 4mm;">Industries Covered</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3mm;">
+          <div class="ind-tag">BFSI</div>
+          <div class="ind-tag">Consumer &amp; Retail</div>
+          <div class="ind-tag">Education</div>
+          <div class="ind-tag">Energy</div>
+          <div class="ind-tag">Infrastructure &amp; EPC</div>
+          <div class="ind-tag">IT &amp; Technology</div>
+          <div class="ind-tag">Manufacturing &amp; Mobility</div>
+          <div class="ind-tag">Pharmaceuticals &amp; Healthcare</div>
+        </div>
+      </div>
+      <div>
+        <h4 style="text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); font-size: 8.5pt; margin-bottom: 4mm;">Three Levels Assessed</h4>
+        <div style="display: flex; flex-direction: column; gap: 2mm;">
+          <div class="lvl-row"><span class="lvl-num">01</span><span class="lvl-name">Senior</span><span class="lvl-desc">Strategic decision-makers</span></div>
+          <div class="lvl-row"><span class="lvl-num">02</span><span class="lvl-name">Middle</span><span class="lvl-desc">Team managers</span></div>
+          <div class="lvl-row"><span class="lvl-num">03</span><span class="lvl-name">Junior</span><span class="lvl-desc">Individual contributors</span></div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .ind-tag {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        padding: 3mm 5mm;
+        font-size: 9.5pt;
+        color: var(--ink);
+        font-weight: 500;
+        display: flex; align-items: center;
+      }
+      .ind-tag::before {
+        content: ""; width: 5px; height: 5px; background: var(--gold);
+        border-radius: 50%; margin-right: 8px; flex-shrink: 0;
+      }
+      .lvl-row {
+        display: grid; grid-template-columns: 14mm 26mm 1fr; align-items: center;
+        padding: 3mm 4mm; background: var(--cream); border-left: 2px solid var(--gold);
+      }
+      .lvl-num { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 14pt; font-weight: 500; }
+      .lvl-name { font-family: var(--serif); font-size: 12pt; color: var(--ink); font-weight: 600; }
+      .lvl-desc { font-size: 9pt; color: var(--ink-mute); }
+    </style>
+
+    <hr class="rule-thin" style="margin-top: 8mm;" />
+
+    <h3 style="margin-top: 6mm;">How We Approached This Study</h3>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 4mm;">
+      <div style="border: 1px solid var(--line); padding: 5mm 6mm;">
+        <div style="display:flex; align-items:center; gap: 4mm; margin-bottom: 3mm;">
+          <span class="badge-num">A</span>
+          <h4 style="font-size: 11pt; color: var(--ink); margin: 0;">Level Lens</h4>
+        </div>
+        <p class="small" style="font-size: 9pt;">Succession is most often associated with senior leadership — but the senior pipeline is built at junior and middle levels. All three were assessed with equal rigour.</p>
+        <ul style="font-size: 9pt; margin-top: 3mm;">
+          <li><strong>Senior</strong> — Succession Readiness Model</li>
+          <li><strong>Middle &amp; Junior</strong> — Potential Model</li>
+        </ul>
+      </div>
+      <div style="border: 1px solid var(--line); padding: 5mm 6mm;">
+        <div style="display:flex; align-items:center; gap: 4mm; margin-bottom: 3mm;">
+          <span class="badge-num">B</span>
+          <h4 style="font-size: 11pt; color: var(--ink); margin: 0;">Industry × Competency Mapping</h4>
+        </div>
+        <p class="small" style="font-size: 9pt;">What works in a tech firm differs from what works on a manufacturing floor. Each sector was mapped across all 10 competencies to surface:</p>
+        <ul style="font-size: 9pt; margin-top: 3mm;">
+          <li><strong>Primary Strengths</strong> — top-scoring competencies</li>
+          <li><strong>Critical Vulnerabilities</strong> — lowest-scoring gaps</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin-top: 6mm; font-style: italic; color: var(--ink-mute); font-size: 9.5pt;">A standard, one-size-fits-all training approach rarely works. By targeting industry-specific gaps, leaders build the exact capabilities their business requires — without spending on skills their managers already possess.</p>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">05 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 6 — RESEARCH METHODOLOGY & FRAMEWORK
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>Methodology &amp; Framework</span>
+    </div>
+
+    <div style="margin-top: 8mm;">
+      <span class="eyebrow">Section 03</span>
+      <h2 style="margin-top: 5mm;">Research Methodology<br/>&amp; <em style="color: var(--gold); font-style: italic;">Framework</em></h2>
+      <hr class="rule-gold" />
+    </div>
+
+    <p class="lead" style="max-width: 165mm;">Over years of working with organisations across industries and levels, ten competencies have consistently emerged as the most reliable indicators of leadership effectiveness. All participants were assessed on the same framework — making findings directly comparable across levels and industries.</p>
+
+    <h3 style="margin-top: 8mm; font-size: 13pt;">10 Core Competencies</h3>
+    <hr class="rule-thin" />
+
+    <!-- 10 competency tiles -->
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; margin-top: 4mm;">
+      <div class="cmp-tile"><span class="cmp-i">01</span><span class="cmp-n">Customer Focus</span></div>
+      <div class="cmp-tile"><span class="cmp-i">02</span><span class="cmp-n">Personal Effectiveness</span></div>
+      <div class="cmp-tile"><span class="cmp-i">03</span><span class="cmp-n">Building Relationships</span></div>
+      <div class="cmp-tile"><span class="cmp-i">04</span><span class="cmp-n">Execution Excellence</span></div>
+      <div class="cmp-tile"><span class="cmp-i">05</span><span class="cmp-n">Digital Mindset &amp; Innovation</span></div>
+      <div class="cmp-tile"><span class="cmp-i">06</span><span class="cmp-n">Problem Solving &amp; Decision Making</span></div>
+      <div class="cmp-tile"><span class="cmp-i">07</span><span class="cmp-n">Business Acumen</span></div>
+      <div class="cmp-tile"><span class="cmp-i">08</span><span class="cmp-n">People Leadership</span></div>
+      <div class="cmp-tile"><span class="cmp-i">09</span><span class="cmp-n">Leading Change</span></div>
+      <div class="cmp-tile"><span class="cmp-i">10</span><span class="cmp-n">Strategic Thinking</span></div>
+    </div>
+
+    <style>
+      .cmp-tile {
+        background: var(--cream);
+        border-bottom: 2px solid var(--gold);
+        padding: 5mm 4mm 4mm 4mm;
+        min-height: 28mm;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .cmp-i { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 11pt; }
+      .cmp-n { font-family: var(--serif); font-size: 10pt; color: var(--ink); font-weight: 600; line-height: 1.2; margin-top: 6mm; }
+    </style>
+
+    <!-- scoring scale -->
+    <div style="margin-top: 8mm; display: grid; grid-template-columns: 60mm 1fr; gap: 6mm; align-items: center;">
+      <h3 style="font-size: 12pt;">Scoring Scale<br/><span style="font-family: var(--sans); font-size: 9pt; color: var(--muted); font-weight: 400; letter-spacing: 0.04em;">All competencies on a 1–5 scale</span></h3>
+      <div>
+        <svg viewBox="0 0 500 60" style="width:100%;">
+          <defs>
+            <linearGradient id="scaleGrad" x1="0" x2="1">
+              <stop offset="0%" stop-color="#B8593A"/>
+              <stop offset="50%" stop-color="#D4B968"/>
+              <stop offset="100%" stop-color="#2C7A6B"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="22" width="500" height="14" rx="7" fill="url(#scaleGrad)" />
+          <g font-family="Inter" font-size="9" fill="#4A6385" text-anchor="middle">
+            <text x="0" y="52" text-anchor="start">1.0 · At Development</text>
+            <text x="250" y="52">2.5 · Standard</text>
+            <text x="500" y="52" text-anchor="end">3.5+ · At Strength</text>
+          </g>
+          <g fill="#0A1F3D">
+            <circle cx="0" cy="29" r="4"/>
+            <circle cx="250" cy="29" r="4"/>
+            <circle cx="500" cy="29" r="4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 8mm; font-size: 13pt;">How participants were classified</h3>
+    <hr class="rule-thin" />
+
+    <table class="data" style="margin-top: 2mm;">
+      <thead>
+        <tr>
+          <th style="width: 30mm;">Level</th>
+          <th>Classification Model</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Senior</strong></td>
+          <td><strong>Succession Readiness Model</strong> — Ready Now · Ready in 1–2 Years · Ready in 2–3 Years · Stay in Current Role</td>
+        </tr>
+        <tr>
+          <td><strong>Middle</strong></td>
+          <td><strong>Potential Model</strong> — High Potential · Medium Potential · Low Potential</td>
+        </tr>
+        <tr>
+          <td><strong>Junior</strong></td>
+          <td><strong>Potential Model</strong> — High Potential · Medium Potential · Low Potential</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">06 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 7 — KEY INSIGHTS: SENIOR LEVEL
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>Key Insights · Senior Level</span>
+    </div>
+
+    <div style="margin-top: 8mm;">
+      <span class="eyebrow">Section 04 · Senior</span>
+      <h2 style="margin-top: 5mm;">Key Insights<br/><em style="color: var(--gold); font-style: italic;">Senior Level</em></h2>
+      <hr class="rule-gold" />
+    </div>
+
+    <!-- Top: competency strengths/gaps -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5mm;">
+      <div style="border-top: 2px solid var(--teal); padding-top: 4mm;">
+        <div class="pill good">Top Competencies</div>
+        <ol style="margin-top: 3mm; padding-left: 18px;">
+          <li><strong>People Leadership</strong></li>
+          <li><strong>Problem Solving &amp; Decision Making</strong></li>
+          <li><strong>Personal Effectiveness</strong></li>
+        </ol>
+      </div>
+      <div style="border-top: 2px solid var(--rust); padding-top: 4mm;">
+        <div class="pill alert">Bottom Competencies</div>
+        <ol style="margin-top: 3mm; padding-left: 18px;">
+          <li><strong>Digital Mindset &amp; Innovation</strong></li>
+          <li><strong>Customer Focus</strong></li>
+          <li><strong>Leading Change</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top: 4mm; font-style: italic;">95% confidence · margin of error ±0.08 · senior leaders consistently score highest in People Leadership and lowest in Digital Mindset &amp; Innovation.</p>
+
+    <hr class="rule-thin" style="margin-top: 5mm;" />
+
+    <!-- Readiness Model criteria -->
+    <h3 style="margin-top: 4mm; font-size: 12pt;">Succession Readiness Model</h3>
+    <table class="data" style="margin-top: 3mm;">
+      <thead><tr><th style="width: 50mm;">Readiness Category</th><th>Criteria</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color: var(--teal);">Ready Now</strong></td><td>≥25% of competencies At Strength (3.5–5.0); none At Development (0–2.49)</td></tr>
+        <tr><td><strong>Ready in 1–2 Years</strong></td><td>≥85% At Strength or Standard (2.5–3.49); ≤15% At Development</td></tr>
+        <tr><td><strong>Ready in 2–3 Years</strong></td><td>≥70% At Strength or Standard; ≤35% At Development</td></tr>
+        <tr><td><strong style="color: var(--rust);">Stay in Current Role</strong></td><td>≥35% At Development — further development needed before step-up is considered</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Donut chart: readiness distribution -->
+    <div style="margin-top: 6mm; display: grid; grid-template-columns: 70mm 1fr; gap: 8mm; align-items: center; background: var(--cream); padding: 6mm; border-left: 3px solid var(--gold);">
+      <div>
+        <div class="chart-title">Readiness · Senior Level</div>
+        <svg viewBox="-110 -110 220 220" style="width: 100%; max-width: 60mm;">
+          <!-- donut: 6.5 / 17.2 / 12.2 / 64.1 -->
+          <!-- circumference radius=80 → 502.65 -->
+          <!-- start at -90deg -->
+          <g transform="rotate(-90)">
+            <circle r="80" fill="none" stroke="#2C7A6B" stroke-width="36" stroke-dasharray="32.7 502.65" stroke-dashoffset="0" />
+            <circle r="80" fill="none" stroke="#C9A961" stroke-width="36" stroke-dasharray="86.5 502.65" stroke-dashoffset="-32.7" />
+            <circle r="80" fill="none" stroke="#4A6385" stroke-width="36" stroke-dasharray="61.3 502.65" stroke-dashoffset="-119.2" />
+            <circle r="80" fill="none" stroke="#0A1F3D" stroke-width="36" stroke-dasharray="322.2 502.65" stroke-dashoffset="-180.5" />
+          </g>
+          <text x="0" y="-4" text-anchor="middle" font-family="Playfair Display" font-size="22" font-weight="700" fill="#0A1F3D">6.5%</text>
+          <text x="0" y="14" text-anchor="middle" font-family="Inter" font-size="8" fill="#6E7A91" letter-spacing="1.2">READY NOW</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <div class="row"><span class="sw" style="background: #2C7A6B;"></span><span class="lbl">Ready Now</span><span class="val">6.5%</span></div>
+        <div class="row"><span class="sw" style="background: #C9A961;"></span><span class="lbl">Ready in 1–2 Years</span><span class="val">17.2%</span></div>
+        <div class="row"><span class="sw" style="background: #4A6385;"></span><span class="lbl">Ready in 2–3 Years</span><span class="val">12.2%</span></div>
+        <div class="row"><span class="sw" style="background: #0A1F3D;"></span><span class="lbl">Stay in Current Role</span><span class="val">64.1%</span></div>
+        <hr class="rule-thin" style="margin: 3mm 0;" />
+        <p class="small" style="margin: 0;">Fewer than <strong>1 in 4</strong> senior leaders is positioned for near-term advancement.</p>
+      </div>
+    </div>
+
+    <!-- Industry comparison callout -->
+    <div style="margin-top: 5mm;">
+      <h3 style="font-size: 12pt;">Industry Comparison</h3>
+      <p style="margin-top: 2mm; font-size: 9.5pt;"><strong>Energy</strong> shows the most balanced readiness profile, with <strong style="color: var(--teal);">26.2%</strong> Ready Now. <strong>Manufacturing &amp; Mobility</strong> (<strong style="color: var(--rust);">86.2%</strong>) and <strong>Pharmaceuticals &amp; Healthcare</strong> (<strong style="color: var(--rust);">82.4%</strong>) carry the largest "Stay in Current Role" cohorts.</p>
+    </div>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">07 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 8 — KEY INSIGHTS: MIDDLE LEVEL
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>Key Insights · Middle Level</span>
+    </div>
+
+    <div style="margin-top: 8mm;">
+      <span class="eyebrow">Section 05 · Middle</span>
+      <h2 style="margin-top: 5mm;">Key Insights<br/><em style="color: var(--gold); font-style: italic;">Middle Level</em></h2>
+      <hr class="rule-gold" />
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5mm;">
+      <div style="border-top: 2px solid var(--teal); padding-top: 4mm;">
+        <div class="pill good">Top Competencies</div>
+        <ol style="margin-top: 3mm; padding-left: 18px;">
+          <li><strong>Personal Effectiveness</strong></li>
+          <li><strong>Business Acumen</strong></li>
+          <li><strong>Execution Excellence</strong></li>
+        </ol>
+      </div>
+      <div style="border-top: 2px solid var(--rust); padding-top: 4mm;">
+        <div class="pill alert">Bottom Competencies</div>
+        <ol style="margin-top: 3mm; padding-left: 18px;">
+          <li><strong>Leading Change</strong></li>
+          <li><strong>Strategic Thinking</strong></li>
+          <li><strong>Building Relationships</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top: 4mm; font-style: italic;">95% confidence · margin of error ±0.07 · middle managers reliably excel at Personal Effectiveness but require significant support in Leading Change.</p>
+
+    <hr class="rule-thin" style="margin-top: 5mm;" />
+
+    <h3 style="margin-top: 4mm; font-size: 12pt;">Potential Model · Middle Level</h3>
+    <table class="data" style="margin-top: 3mm;">
+      <thead><tr><th style="width: 38mm;">Category</th><th style="width: 28mm;">Score</th><th>Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color: var(--teal);">High Potential</strong></td><td>≥ 3.0</td><td>Strong capability; well-positioned to grow</td></tr>
+        <tr><td><strong>Medium Potential</strong></td><td>2.5 – 2.99</td><td>Reasonable capability; some development needed</td></tr>
+        <tr><td><strong style="color: var(--rust);">Low Potential</strong></td><td>&lt; 2.5</td><td>Meaningful development needed</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Stacked horizontal bar comparing Junior vs Middle High Potential -->
+    <div style="margin-top: 6mm; background: var(--cream); padding: 6mm; border-left: 3px solid var(--gold);">
+      <div class="chart-title">High Potential Distribution · Junior vs Middle</div>
+
+      <!-- Junior bar -->
+      <div style="margin-top: 4mm;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2mm;">
+          <span style="font-family: var(--serif); font-size: 11pt; color: var(--ink); font-weight: 600;">Junior</span>
+          <span class="small">n = 100% pipeline</span>
+        </div>
+        <svg viewBox="0 0 600 30" style="width: 100%; height: 18px;">
+          <rect x="0"   y="0" width="326.4" height="30" fill="#2C7A6B"/>
+          <rect x="326.4" y="0" width="221.4" height="30" fill="#C9A961"/>
+          <rect x="547.8" y="0" width="51.6"  height="30" fill="#B8593A"/>
+          <g font-family="Inter" font-size="11" font-weight="600" fill="#fff">
+            <text x="163.2" y="20" text-anchor="middle">54.4%</text>
+            <text x="437.1" y="20" text-anchor="middle">36.9%</text>
+            <text x="573.6" y="20" text-anchor="middle">8.6%</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Middle bar -->
+      <div style="margin-top: 5mm;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2mm;">
+          <span style="font-family: var(--serif); font-size: 11pt; color: var(--ink); font-weight: 600;">Middle</span>
+          <span class="small" style="color: var(--rust); font-weight: 600;">↓ 14.4 pts High Potential · ↑ 20.1 pts Low Potential</span>
+        </div>
+        <svg viewBox="0 0 600 30" style="width: 100%; height: 18px;">
+          <rect x="0"   y="0" width="240"   height="30" fill="#2C7A6B"/>
+          <rect x="240" y="0" width="187.8" height="30" fill="#C9A961"/>
+          <rect x="427.8" y="0" width="172.2" height="30" fill="#B8593A"/>
+          <g font-family="Inter" font-size="11" font-weight="600" fill="#fff">
+            <text x="120" y="20" text-anchor="middle">40.0%</text>
+            <text x="333.9" y="20" text-anchor="middle">31.3%</text>
+            <text x="513.9" y="20" text-anchor="middle">28.7%</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- legend -->
+      <div style="display: flex; gap: 8mm; margin-top: 4mm; font-size: 8.5pt; color: var(--ink-mute);">
+        <span><span style="display:inline-block; width:10px; height:10px; background:#2C7A6B; vertical-align: middle; margin-right: 5px;"></span>High Potential</span>
+        <span><span style="display:inline-block; width:10px; height:10px; background:#C9A961; vertical-align: middle; margin-right: 5px;"></span>Medium Potential</span>
+        <span><span style="display:inline-block; width:10px; height:10px; background:#B8593A; vertical-align: middle; margin-right: 5px;"></span>Low Potential</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 5mm;">
+      <h3 style="font-size: 12pt;">Industry Comparison</h3>
+      <p style="margin-top: 2mm; font-size: 9.5pt;"><strong>Education</strong> (<strong style="color: var(--teal);">77.8%</strong>) and <strong>Manufacturing &amp; Mobility</strong> (<strong style="color: var(--teal);">66.7%</strong>) show strong High Potential concentrations. <strong>Infrastructure &amp; EPC</strong> presents a polarised profile — <strong>47.1%</strong> High Potential coexisting with <strong style="color: var(--rust);">51.0%</strong> Low Potential. <strong>Consumer &amp; Retail</strong> sees a notable shift with <strong style="color: var(--rust);">44.3%</strong> in the Low Potential band.</p>
+    </div>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">08 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 9 — KEY INSIGHTS: JUNIOR LEVEL
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>Key Insights · Junior Level</span>
+    </div>
+
+    <div style="margin-top: 8mm;">
+      <span class="eyebrow">Section 06 · Junior</span>
+      <h2 style="margin-top: 5mm;">Key Insights<br/><em style="color: var(--gold); font-style: italic;">Junior Level</em></h2>
+      <hr class="rule-gold" />
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5mm;">
+      <div style="border-top: 2px solid var(--teal); padding-top: 4mm;">
+        <div class="pill good">Top Competencies</div>
+        <ol style="margin-top: 3mm; padding-left: 18px;">
+          <li><strong>Business Acumen</strong></li>
+          <li><strong>Personal Effectiveness</strong></li>
+          <li><strong>Execution Excellence</strong></li>
+        </ol>
+      </div>
+      <div style="border-top: 2px solid var(--rust); padding-top: 4mm;">
+        <div class="pill alert">Bottom Competencies</div>
+        <ol style="margin-top: 3mm; padding-left: 18px;">
+          <li><strong>Leading Change</strong></li>
+          <li><strong>Digital Mindset &amp; Innovation</strong></li>
+          <li><strong>People Leadership</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top: 4mm; font-style: italic;">95% confidence · margin of error ±0.06 · junior professionals show strong Business Acumen but score lowest in Leading Change.</p>
+
+    <hr class="rule-thin" style="margin-top: 5mm;" />
+
+    <h3 style="margin-top: 4mm; font-size: 12pt;">Potential Model · Junior Level</h3>
+    <table class="data" style="margin-top: 3mm;">
+      <thead><tr><th style="width: 38mm;">Category</th><th style="width: 28mm;">Score</th><th>Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color: var(--teal);">High Potential</strong></td><td>≥ 3.0</td><td>Strong capability; well-positioned to grow</td></tr>
+        <tr><td><strong>Medium Potential</strong></td><td>2.5 – 2.99</td><td>Reasonable capability; some development needed</td></tr>
+        <tr><td><strong style="color: var(--rust);">Low Potential</strong></td><td>&lt; 2.5</td><td>Meaningful development needed</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Donut + bullets -->
+    <div style="margin-top: 6mm; display: grid; grid-template-columns: 70mm 1fr; gap: 8mm; align-items: center; background: var(--cream); padding: 6mm; border-left: 3px solid var(--gold);">
+      <div>
+        <div class="chart-title">Potential · Junior Level</div>
+        <svg viewBox="-110 -110 220 220" style="width: 100%; max-width: 60mm;">
+          <g transform="rotate(-90)">
+            <circle r="80" fill="none" stroke="#2C7A6B" stroke-width="36" stroke-dasharray="273.4 502.65" stroke-dashoffset="0" />
+            <circle r="80" fill="none" stroke="#C9A961" stroke-width="36" stroke-dasharray="185.5 502.65" stroke-dashoffset="-273.4" />
+            <circle r="80" fill="none" stroke="#B8593A" stroke-width="36" stroke-dasharray="43.2 502.65" stroke-dashoffset="-458.9" />
+          </g>
+          <text x="0" y="-4" text-anchor="middle" font-family="Playfair Display" font-size="22" font-weight="700" fill="#0A1F3D">54.4%</text>
+          <text x="0" y="14" text-anchor="middle" font-family="Inter" font-size="8" fill="#6E7A91" letter-spacing="1.2">HIGH POTENTIAL</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <div class="row"><span class="sw" style="background: #2C7A6B;"></span><span class="lbl">High Potential</span><span class="val">54.4%</span></div>
+        <div class="row"><span class="sw" style="background: #C9A961;"></span><span class="lbl">Medium Potential</span><span class="val">36.9%</span></div>
+        <div class="row"><span class="sw" style="background: #B8593A;"></span><span class="lbl">Low Potential</span><span class="val">8.6%</span></div>
+        <hr class="rule-thin" style="margin: 3mm 0;" />
+        <p class="small" style="margin: 0;">The majority of the junior pipeline shows a positive growth trajectory — but this strength erodes at the next transition.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 5mm;">
+      <h3 style="font-size: 12pt;">Industry Comparison</h3>
+      <p style="margin-top: 2mm; font-size: 9.5pt;"><strong>BFSI</strong> leads with <strong style="color: var(--teal);">70.8%</strong> High Potential; <strong>Consumer &amp; Retail</strong> follows at <strong style="color: var(--teal);">61.8%</strong>. <strong>Education</strong> shows a divergent pattern with the lowest High Potential share (<strong style="color: var(--rust);">33.3%</strong>) and the highest Low Potential band (<strong style="color: var(--rust);">22.8%</strong>).</p>
+    </div>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">09 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 10 — INDUSTRY × COMPETENCY ANALYSIS
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>Industry × Competency Analysis</span>
+    </div>
+
+    <div style="margin-top: 8mm;">
+      <span class="eyebrow">Section 07</span>
+      <h2 style="margin-top: 5mm;">Industry × <em style="color: var(--gold); font-style: italic;">Competency</em><br/>Analysis</h2>
+      <hr class="rule-gold" />
+    </div>
+
+    <table class="data" style="margin-top: 2mm; font-size: 9pt;">
+      <thead>
+        <tr>
+          <th style="width: 42mm;">Industry</th>
+          <th>Primary Strengths</th>
+          <th>Critical Vulnerabilities</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>BFSI</strong></td>
+          <td>Business Acumen <span class="sc good-sc">2.96</span> · Customer Focus <span class="sc good-sc">2.94</span></td>
+          <td>Execution Excellence <span class="sc bad-sc">2.57</span> · People Leadership <span class="sc bad-sc">2.65</span></td>
+        </tr>
+        <tr>
+          <td><strong>Consumer &amp; Retail</strong></td>
+          <td>Building Relationships <span class="sc good-sc">2.99</span> · Personal Effectiveness <span class="sc good-sc">2.72</span></td>
+          <td>Business Acumen <span class="sc bad-sc">2.20</span> · Digital Mindset &amp; Innovation <span class="sc bad-sc">2.20</span></td>
+        </tr>
+        <tr>
+          <td><strong>Education</strong></td>
+          <td>Business Acumen <span class="sc good-sc">2.81</span> · Leading Change <span class="sc good-sc">2.81</span></td>
+          <td>Digital Mindset &amp; Innovation <span class="sc bad-sc">2.32</span> · People Leadership <span class="sc bad-sc">2.43</span></td>
+        </tr>
+        <tr>
+          <td><strong>Energy</strong></td>
+          <td>Execution Excellence <span class="sc good-sc">2.92</span> · Strategic Thinking <span class="sc good-sc">2.87</span></td>
+          <td>People Leadership <span class="sc bad-sc">2.57</span> · Personal Effectiveness <span class="sc bad-sc">2.61</span></td>
+        </tr>
+        <tr>
+          <td><strong>Infrastructure &amp; EPC</strong></td>
+          <td>Business Acumen <span class="sc good-sc">3.11</span> · Execution Excellence <span class="sc good-sc">2.89</span></td>
+          <td>Strategic Thinking <span class="sc bad-sc">2.19</span> · Leading Change <span class="sc bad-sc">2.36</span></td>
+        </tr>
+        <tr>
+          <td><strong>IT &amp; Technology</strong></td>
+          <td>Execution Excellence <span class="sc good-sc">2.68</span> · Personal Effectiveness <span class="sc good-sc">2.66</span></td>
+          <td>Digital Mindset &amp; Innovation <span class="sc bad-sc">2.33</span> · Leading Change <span class="sc bad-sc">2.48</span></td>
+        </tr>
+        <tr>
+          <td><strong>Manufacturing &amp; Mobility</strong></td>
+          <td>Execution Excellence <span class="sc good-sc">2.94</span> · Personal Effectiveness <span class="sc good-sc">2.70</span></td>
+          <td>Digital Mindset &amp; Innovation <span class="sc bad-sc">2.09</span> · Strategic Thinking <span class="sc bad-sc">2.44</span></td>
+        </tr>
+        <tr>
+          <td><strong>Pharma &amp; Healthcare</strong></td>
+          <td>Building Relationships <span class="sc good-sc">3.14</span> · Problem Solving &amp; DM <span class="sc good-sc">2.86</span></td>
+          <td>Leading Change <span class="sc bad-sc">1.98</span> · Digital Mindset &amp; Innovation <span class="sc bad-sc">2.25</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <style>
+      .sc { font-family: var(--mono); font-size: 8.5pt; padding: 1px 6px; border-radius: 2px; margin-left: 2px; font-weight: 600; }
+      .good-sc { background: #D9EAE4; color: var(--teal); }
+      .bad-sc  { background: #F4DDD4; color: var(--rust); }
+      .theme {
+        display: grid; grid-template-columns: 14mm 1fr; gap: 3mm;
+        padding: 3mm 0; border-bottom: 1px solid var(--line-soft);
+      }
+      .theme:last-child { border-bottom: none; }
+      .theme .tn {
+        font-family: var(--serif); font-style: italic; font-size: 14pt;
+        color: var(--gold); font-weight: 500; line-height: 1;
+      }
+      .theme h4 { font-size: 10pt; color: var(--ink); margin-bottom: 2pt; }
+      .theme p { font-size: 8.5pt; color: var(--ink-mute); margin: 0; line-height: 1.4; }
+    </style>
+
+    <h3 style="margin-top: 6mm; font-size: 12pt;">Cross-Industry Themes</h3>
+    <hr class="rule-thin" />
+
+    <div style="margin-top: 2mm;">
+      <div class="theme">
+        <div class="tn">01</div>
+        <div>
+          <h4>Personal Management is a relative strength</h4>
+          <p>Most sectors score consistently in Personal Effectiveness — a baseline strength, but not a differentiator.</p>
+        </div>
+      </div>
+      <div class="theme">
+        <div class="tn">02</div>
+        <div>
+          <h4>Digital Mindset &amp; Innovation is a structural gap</h4>
+          <p>A critical vulnerability in 6 of 8 industries. Manufacturing &amp; Mobility scores the lowest at 2.09. Even IT &amp; Technology sits at 2.33 — this is a leadership mindset problem, not a technology access problem.</p>
+        </div>
+      </div>
+      <div class="theme">
+        <div class="tn">03</div>
+        <div>
+          <h4>Leading Change is consistently underdeveloped</h4>
+          <p>Pharma &amp; Healthcare's 1.98 is the single lowest competency score in the dataset. At a moment of regulatory and market disruption across India, this is a systemic risk.</p>
+        </div>
+      </div>
+      <div class="theme">
+        <div class="tn">04</div>
+        <div>
+          <h4>Execution does not translate to strategy</h4>
+          <p>Manufacturing &amp; Mobility, Energy and Infrastructure &amp; EPC score well in Execution Excellence but poorly in Strategic Thinking — a pipeline strong at delivering within parameters, weak at defining them.</p>
+        </div>
+      </div>
+      <div class="theme">
+        <div class="tn">05</div>
+        <div>
+          <h4>People Leadership is a persistent blind spot</h4>
+          <p>Low or vulnerable in BFSI (2.65), Energy (2.57) and Education (2.43). Senior leaders who cannot develop the talent beneath them constrain the very pipelines they are meant to build.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">10 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 11 — STRATEGIC TAKEAWAYS (PART 1)
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>Strategic Takeaways · Part 1 of 2</span>
+    </div>
+
+    <div style="margin-top: 8mm;">
+      <span class="eyebrow">Section 08</span>
+      <h2 style="margin-top: 5mm;">Strategic<br/><em style="color: var(--gold); font-style: italic;">Takeaways</em></h2>
+      <hr class="rule-gold" />
+    </div>
+
+    <p class="lead" style="max-width: 165mm;">Five priorities for organisations serious about converting succession from a reactive scramble into a strategic discipline.</p>
+
+    <!-- Takeaway 1 -->
+    <div class="tk" style="margin-top: 6mm;">
+      <span class="tk-num">01</span>
+      <div class="tk-body">
+        <h3>Address the senior succession gap</h3>
+        <p>Only <strong>6.5%</strong> of Senior leaders are Ready Now. Most exposed sectors:</p>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 3mm;">
+          <div class="risk-cell"><div class="rc-pct">86.2%</div><div class="rc-lbl">Manufacturing &amp; Mobility</div><div class="rc-meta">Stay in role</div></div>
+          <div class="risk-cell"><div class="rc-pct">82.4%</div><div class="rc-lbl">Pharma &amp; Healthcare</div><div class="rc-meta">Stay in role</div></div>
+          <div class="risk-cell"><div class="rc-pct">74.5%</div><div class="rc-lbl">IT &amp; Technology</div><div class="rc-meta">Stay in role</div></div>
+          <div class="risk-cell"><div class="rc-pct">0.0%</div><div class="rc-lbl">Infrastructure &amp; EPC</div><div class="rc-meta">Ready now</div></div>
+        </div>
+        <p style="margin-top: 3mm; font-size: 9pt;">Design targeted acceleration pathways for the <strong>Ready in 1–2 Years</strong> cohort (17.2%). The <strong>Energy</strong> sector — Ready Now 26.2% — may serve as the reference model.</p>
+      </div>
+    </div>
+
+    <!-- Takeaway 2 -->
+    <div class="tk">
+      <span class="tk-num">02</span>
+      <div class="tk-body">
+        <h3>Prioritise Leading Change &amp; Digital Mindset</h3>
+        <p>Both rank in the bottom three at every level. These gaps do not resolve through tenure.</p>
+        <div style="margin-top: 3mm;">
+          <div class="bar-row">
+            <span class="name">Leading Change · Junior</span>
+            <div class="track"><div class="fill rust" style="width: 45%;"></div></div>
+            <span class="val">2.25</span>
+          </div>
+          <div class="bar-row">
+            <span class="name">Leading Change · Middle</span>
+            <div class="track"><div class="fill rust" style="width: 47.2%;"></div></div>
+            <span class="val">2.36</span>
+          </div>
+          <div class="bar-row">
+            <span class="name">Leading Change · Senior</span>
+            <div class="track"><div class="fill rust" style="width: 53.4%;"></div></div>
+            <span class="val">2.67</span>
+          </div>
+          <div class="bar-row">
+            <span class="name">Digital Mindset · Junior</span>
+            <div class="track"><div class="fill gold" style="width: 47.8%;"></div></div>
+            <span class="val">2.39</span>
+          </div>
+          <div class="bar-row">
+            <span class="name">Digital Mindset · Middle</span>
+            <div class="track"><div class="fill gold" style="width: 53.2%;"></div></div>
+            <span class="val">2.66</span>
+          </div>
+          <div class="bar-row">
+            <span class="name">Digital Mindset · Senior</span>
+            <div class="track"><div class="fill gold" style="width: 46.6%;"></div></div>
+            <span class="val">2.33</span>
+          </div>
+        </div>
+        <p class="small" style="margin-top: 3mm;"><strong>Pharma &amp; Healthcare</strong> — Leading Change 1.98 (lowest in dataset). <strong>Manufacturing &amp; Mobility</strong> — Digital Mindset 2.09.</p>
+      </div>
+    </div>
+
+    <!-- Takeaway 3 -->
+    <div class="tk">
+      <span class="tk-num">03</span>
+      <div class="tk-body">
+        <h3>Intervene at the Junior-to-Middle transition</h3>
+        <p>High Potential drops <strong>14 points</strong>; Low Potential rises <strong>20 points</strong>. Two industries demand immediate attention:</p>
+        <ul style="margin-top: 2mm; font-size: 9.5pt;">
+          <li><strong>Consumer &amp; Retail</strong> — 44.3% Low Potential at Middle level</li>
+          <li><strong>Infrastructure &amp; EPC</strong> — 51.0% Low Potential despite 47.1% High Potential, signalling polarisation rather than orderly progression</li>
+        </ul>
+      </div>
+    </div>
+
+    <style>
+      .tk {
+        display: grid; grid-template-columns: 18mm 1fr; gap: 4mm;
+        padding: 5mm 0;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .tk:last-child { border-bottom: none; }
+      .tk-num {
+        font-family: var(--serif);
+        font-size: 38pt;
+        color: var(--gold);
+        font-weight: 700;
+        line-height: 0.9;
+        font-style: italic;
+      }
+      .tk-body h3 { font-size: 13pt; margin-bottom: 2mm; }
+      .tk-body p  { font-size: 9.5pt; margin-bottom: 0; }
+
+      .risk-cell {
+        background: var(--cream);
+        border-bottom: 2px solid var(--rust);
+        padding: 4mm 4mm 3mm 4mm;
+      }
+      .risk-cell .rc-pct {
+        font-family: var(--serif);
+        font-size: 18pt;
+        color: var(--ink);
+        font-weight: 700;
+        line-height: 1;
+      }
+      .risk-cell .rc-lbl { font-size: 9pt; color: var(--ink); font-weight: 600; margin-top: 2mm; line-height: 1.2; }
+      .risk-cell .rc-meta { font-size: 7.5pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.14em; margin-top: 1mm; }
+    </style>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">11 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 12 — STRATEGIC TAKEAWAYS (PART 2)
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>Strategic Takeaways · Part 2 of 2</span>
+    </div>
+
+    <div style="margin-top: 8mm;">
+      <span class="eyebrow">Section 08 · continued</span>
+      <h2 style="margin-top: 5mm;">From Insight<br/>to <em style="color: var(--gold); font-style: italic;">Action</em></h2>
+      <hr class="rule-gold" />
+    </div>
+
+    <!-- Takeaway 4 -->
+    <div class="tk">
+      <span class="tk-num">04</span>
+      <div class="tk-body">
+        <h3>Refresh business strategy skills for senior leaders</h3>
+        <p>People Leadership rises with seniority — Business Acumen falls. Senior development must rebuild commercial orientation, not only people-management capability.</p>
+
+        <!-- Crossover line chart -->
+        <div style="margin-top: 4mm; background: var(--cream); padding: 5mm; border-left: 3px solid var(--gold);">
+          <div class="chart-title">Competency Inversion · Junior → Senior</div>
+          <svg viewBox="0 0 600 200" style="width: 100%;">
+            <!-- axes / grid -->
+            <g stroke="#E4DCC4" stroke-width="1">
+              <line x1="60" y1="20"  x2="560" y2="20"/>
+              <line x1="60" y1="70"  x2="560" y2="70"/>
+              <line x1="60" y1="120" x2="560" y2="120"/>
+              <line x1="60" y1="170" x2="560" y2="170"/>
+            </g>
+            <g font-family="Inter" font-size="9" fill="#6E7A91" text-anchor="end">
+              <text x="55" y="24">4.0</text>
+              <text x="55" y="74">3.5</text>
+              <text x="55" y="124">3.0</text>
+              <text x="55" y="174">2.5</text>
+            </g>
+            <g font-family="Inter" font-size="10" fill="#0A1F3D" text-anchor="middle" font-weight="600" letter-spacing="2">
+              <text x="143" y="195">JUNIOR</text>
+              <text x="310" y="195">MIDDLE</text>
+              <text x="477" y="195">SENIOR</text>
+            </g>
+
+            <!-- Business Acumen line: 3.87, 2.86, 2.82 -->
+            <!-- map: 2.5→170 ; 4.0→20 ; 0.1=10 -->
+            <!-- 3.87 → 33; 2.86 → 134; 2.82 → 138 -->
+            <polyline points="143,33 310,134 477,138" fill="none" stroke="#0A1F3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            <g fill="#0A1F3D">
+              <circle cx="143" cy="33"  r="5"/>
+              <circle cx="310" cy="134" r="5"/>
+              <circle cx="477" cy="138" r="5"/>
+            </g>
+            <g font-family="Inter" font-size="10" font-weight="600" fill="#0A1F3D" text-anchor="middle">
+              <text x="143" y="22">3.87</text>
+              <text x="310" y="125">2.86</text>
+              <text x="477" y="129">2.82</text>
+            </g>
+
+            <!-- People Leadership line: 2.53, 2.79, 3.11 -->
+            <!-- 2.53→167; 2.79→141; 3.11→109 -->
+            <polyline points="143,167 310,141 477,109" fill="none" stroke="#C9A961" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            <g fill="#C9A961">
+              <circle cx="143" cy="167" r="5"/>
+              <circle cx="310" cy="141" r="5"/>
+              <circle cx="477" cy="109" r="5"/>
+            </g>
+            <g font-family="Inter" font-size="10" font-weight="600" fill="#9C7E36" text-anchor="middle">
+              <text x="143" y="183">2.53</text>
+              <text x="310" y="158">2.79</text>
+              <text x="477" y="100">3.11</text>
+            </g>
+
+            <!-- legend -->
+            <g font-family="Inter" font-size="9.5" fill="#1A2A44">
+              <rect x="60"  y="2" width="14" height="3" fill="#0A1F3D"/>
+              <text x="80" y="6">Business Acumen</text>
+              <rect x="200" y="2" width="14" height="3" fill="#C9A961"/>
+              <text x="220" y="6">People Leadership</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Takeaway 5 -->
+    <div class="tk">
+      <span class="tk-num">05</span>
+      <div class="tk-body">
+        <h3>Treat People Leadership as a pipeline multiplier</h3>
+        <p>Across industries, People Leadership appears repeatedly as a critical vulnerability — at the bottom in <strong>BFSI</strong>, <strong>Energy</strong> and <strong>Education</strong>. The compounding effect is severe: senior leaders who cannot develop the talent beneath them actively constrain the pipeline they are meant to build.</p>
+        <p>Development programmes across all three levels should explicitly address People Leadership as a <strong style="color: var(--ink);">structural enabler of succession readiness</strong> — not as a soft skill assumed to arrive with seniority.</p>
+      </div>
+    </div>
+
+    <!-- Closing callout -->
+    <div class="callout" style="margin-top: 4mm;">
+      <div class="eyebrow" style="color: var(--gold); margin-bottom: 4mm;">The Bottom Line</div>
+      <p style="font-family: var(--serif); font-size: 15pt; color: #fff; font-style: italic; line-height: 1.35; margin: 0;">India's leadership base manages upward well — delivering results, executing tasks. It is less equipped to lead downward, in the direction that builds pipelines. Until that shifts, succession risk will continue to grow with leadership tenure rather than reduce with it.</p>
+    </div>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">12 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 13 — ABOUT PEOPLE BUSINESS
+     ================================================================ -->
+<section class="page">
+  <div class="page-inner" style="background: linear-gradient(170deg, #FFFFFF 0%, #FAF6EC 100%);">
+    <div class="runhead">
+      <span class="brand"><span class="dot"></span>People Business</span>
+      <span>About</span>
+    </div>
+
+    <div style="margin-top: 14mm;">
+      <span class="eyebrow">Section 09</span>
+      <h2 style="margin-top: 5mm; font-size: 32pt;">About<br/><em style="color: var(--gold); font-style: italic;">People Business</em></h2>
+      <hr class="rule-gold" />
+    </div>
+
+    <p class="lead" style="max-width: 160mm; margin-top: 4mm;">
+      People Business partners with organisations to identify, assess and develop leadership talent — building succession pipelines that withstand pressure rather than break under it.
+    </p>
+
+    <p style="max-width: 160mm; color: var(--ink-mute);">
+      Our work spans cross-industry leadership assessment, competency-based development, and succession architecture. We believe leadership readiness is engineered — not inherited — and that the data in this whitepaper points to a clear, actionable path forward for Indian enterprises preparing for the next decade of growth.
+    </p>
+
+    <!-- What we do strip -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 10mm;">
+      <div class="about-card">
+        <div class="ac-i">01</div>
+        <h4>Assess</h4>
+        <p>Cross-industry, competency-level diagnostics across all leadership levels.</p>
+      </div>
+      <div class="about-card">
+        <div class="ac-i">02</div>
+        <h4>Develop</h4>
+        <p>Targeted programmes that close the specific gaps your sector and organisation face.</p>
+      </div>
+      <div class="about-card">
+        <div class="ac-i">03</div>
+        <h4>Architect</h4>
+        <p>Structured succession pipelines built level-by-level — not just at the C-suite.</p>
+      </div>
+    </div>
+
+    <style>
+      .about-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--gold);
+        padding: 6mm;
+        min-height: 50mm;
+      }
+      .about-card .ac-i {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 16pt;
+        color: var(--gold);
+        margin-bottom: 4mm;
+      }
+      .about-card h4 { font-family: var(--serif); font-size: 14pt; color: var(--ink); margin-bottom: 3mm; font-weight: 600; }
+      .about-card p { font-size: 9pt; color: var(--ink-mute); margin: 0; }
+    </style>
+
+    <!-- Quote band -->
+    <div style="margin-top: 14mm; background: var(--ink); color: #fff; padding: 10mm; position: relative;">
+      <div style="position: absolute; left: 6mm; top: 0; font-family: var(--serif); font-size: 90pt; line-height: 1; color: var(--gold); opacity: 0.25;">"</div>
+      <p style="font-family: var(--serif); font-style: italic; font-size: 16pt; line-height: 1.35; color: #fff; margin: 0; padding-left: 14mm;">Build the pipeline before the pressure arrives. Every senior succession crisis is a junior development decision that was deferred.</p>
+      <div style="margin-top: 6mm; padding-left: 14mm; font-size: 9pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);">— People Business · Research Practice</div>
+    </div>
+
+    <!-- Footer block -->
+    <div style="margin-top: auto; padding-top: 10mm;">
+      <hr class="rule-thin" />
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 5mm;">
+        <div>
+          <div class="brand" style="font-family: var(--sans); font-size: 9pt; letter-spacing: 0.22em; color: var(--ink); font-weight: 600; text-transform: uppercase;">
+            <span style="color: var(--gold);">●</span>&nbsp;&nbsp;PEOPLE BUSINESS
+          </div>
+          <div class="small" style="margin-top: 2mm;">India Leadership Pipeline Report · Edition 01 · May 2026</div>
+        </div>
+        <div style="text-align: right;">
+          <div class="small" style="text-transform: uppercase; letter-spacing: 0.18em; color: var(--rust); font-weight: 600;">Confidential</div>
+          <div class="small" style="margin-top: 1mm;">© 2026 People Business · For internal use only</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="runfoot">
+      <span>People Business © 2026</span>
+      <span class="pgnum">13 <em>/</em> 13</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
