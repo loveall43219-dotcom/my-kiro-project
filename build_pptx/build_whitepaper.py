@@ -153,7 +153,7 @@ def _para(parts, *, align="l", bullet=None, indent=0, spc_before=0,
         indent_attr = ' indent="-171450"'
         bullet_xml = (
             '<a:buClr><a:srgbClr val="' + COLOR_ACCENT + '"/></a:buClr>'
-            '<a:buFont typeface="Arial" pitchFamily="34" charset="0"/>'
+            f'<a:buFont typeface="{FONT_BODY}" pitchFamily="34" charset="0"/>'
             '<a:buChar char="\u2022"/>'
         )
     elif bullet == "dash":
@@ -161,7 +161,7 @@ def _para(parts, *, align="l", bullet=None, indent=0, spc_before=0,
         indent_attr = ' indent="-171450"'
         bullet_xml = (
             '<a:buClr><a:srgbClr val="' + COLOR_GRAY_DK + '"/></a:buClr>'
-            '<a:buFont typeface="Arial"/>'
+            f'<a:buFont typeface="{FONT_BODY}"/>'
             '<a:buChar char="\u2013"/>'
         )
     elif bullet == "num":
