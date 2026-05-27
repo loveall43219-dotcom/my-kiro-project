@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Bridging the Pipeline | People Business | May 2026</title>
+<style>
+  /* ============================================================
+     BRIDGING THE PIPELINE — A4 Whitepaper
+     People Business · May 2026
+     Font (per request): Times New Roman everywhere
+     Palette: Navy #0A1F3D · Gold #C9A961 · Cream #FAF6EC
+              Rust #B8593A · Teal #2C7A6B
+     ============================================================ */
+
+  @page { size: A4 portrait; margin: 0; }
+
+  :root{
+    --navy:#0A1F3D;
+    --navy-2:#13294B;
+    --gold:#C9A961;
+    --gold-soft:#E5D2A0;
+    --cream:#FAF6EC;
+    --cream-2:#F3ECD7;
+    --rust:#B8593A;
+    --teal:#2C7A6B;
+    --ink:#1C1C1C;
+    --muted:#6B6256;
+    --rule:#D9CDA8;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{
+    background:#3a3a3a;
+    font-family: "Times New Roman", Times, serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- PAGE FRAME ---------- */
+  .page{
+    position:relative;
+    width:210mm;
+    height:297mm;
+    margin:10mm auto;
+    background:var(--cream);
+    color:var(--ink);
+    overflow:hidden;
+    box-shadow:0 6px 28px rgba(0,0,0,.35);
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-of-type{ page-break-after:auto; }
+
+  .inner{
+    position:absolute;
+    top:18mm; right:18mm; bottom:16mm; left:18mm;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ---------- RUNNING HEADER ---------- */
+  .runhead{
+    position:absolute;
+    top:9mm; left:18mm; right:18mm;
+    display:flex; align-items:center; justify-content:space-between;
+    font-size:8.5pt;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--navy);
+  }
+  .runhead .brand{ display:flex; align-items:center; gap:8px; }
+  .gold-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--gold);
+    display:inline-block;
+    box-shadow:0 0 0 2.5px rgba(201,169,97,.18);
+  }
+  .runhead .section{
+    color:var(--muted);
+    font-style:italic;
+    letter-spacing:.18em;
+  }
+
+  /* ---------- RUNNING FOOTER ---------- */
+  .runfoot{
+    position:absolute;
+    bottom:8mm; left:18mm; right:18mm;
+    display:flex; align-items:center; justify-content:space-between;
+    font-size:8.5pt;
+    color:var(--navy);
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+  .runfoot .pg{ font-variant-numeric:tabular-nums; }
+  .runfoot .pg .slash{ color:var(--gold); margin:0 6px; font-weight:700; }
+  .runfoot .doc{ color:var(--muted); font-style:italic; letter-spacing:.16em; }
+
+  /* ---------- TYPOGRAPHY ---------- */
+  h1,h2,h3,h4,h5{
+    font-family:"Times New Roman", Times, serif;
+    color:var(--navy);
+    font-weight:700;
+    line-height:1.15;
+  }
+  .eyebrow{
+    font-size:9pt;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+  }
+  .section-title{
+    font-size:26pt;
+    line-height:1.05;
+    margin-top:4mm;
+    color:var(--navy);
+    letter-spacing:-.005em;
+  }
+  .sub-italic{
+    font-style:italic;
+    color:var(--gold);
+    font-size:13pt;
+    margin-top:2mm;
+  }
+  .gold-rule{
+    width:34mm; height:2px;
+    background:var(--gold);
+    margin:5mm 0 6mm;
+  }
+  .body{
+    font-size:10.6pt;
+    line-height:1.55;
+    color:var(--ink);
+  }
+  .body p + p{ margin-top:2.6mm; }
+  .body strong{ color:var(--navy); }
+  .lead{
+    font-size:12pt;
+    line-height:1.55;
+    color:var(--navy-2);
+    font-style:italic;
+  }
+
+  h3.block{
+    font-size:12.5pt;
+    color:var(--navy);
+    margin-bottom:2mm;
+    letter-spacing:.005em;
+  }
+  h3.block .num{
+    color:var(--gold);
+    font-style:italic;
+    margin-right:6px;
+  }
+
+  /* ---------- TABLES ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:10pt;
+    color:var(--ink);
+  }
+  table th{
+    text-align:left;
+    background:var(--navy);
+    color:var(--cream);
+    font-weight:700;
+    padding:2.6mm 3mm;
+    font-size:9.5pt;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  table td{
+    padding:2.4mm 3mm;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  table tr:nth-child(even) td{ background:rgba(201,169,97,.07); }
+  table.compact td{ padding:1.8mm 3mm; font-size:9.6pt; }
+  table.compact th{ padding:2mm 3mm; font-size:9pt; }
+  td.strength{ color:var(--teal); font-weight:700; }
+  td.risk{ color:var(--rust); font-weight:700; }
+  td.num{ font-variant-numeric:tabular-nums; }
+
+  /* ---------- CALLOUTS ---------- */
+  .callout{
+    border-left:3px solid var(--gold);
+    background:var(--cream-2);
+    padding:3.5mm 4.5mm;
+    font-size:10pt;
+    line-height:1.5;
+    color:var(--navy-2);
+    font-style:italic;
+  }
+  .stat-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:4mm;
+    margin-top:3mm;
+  }
+  .stat{
+    background:var(--navy);
+    color:var(--cream);
+    padding:4mm;
+    text-align:center;
+  }
+  .stat .n{
+    display:block;
+    font-size:22pt;
+    color:var(--gold);
+    font-weight:700;
+    line-height:1;
+    margin-bottom:1.5mm;
+  }
+  .stat .l{
+    font-size:8.5pt;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    line-height:1.3;
+  }
+
+  /* ---------- TWO COL LAYOUT ---------- */
+  .two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7mm;
+  }
+  .three-col{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:5mm;
+  }
+
+  /* ---------- COMPETENCY PILLS ---------- */
+  .pill-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:2.5mm 4mm;
+    margin-top:3mm;
+  }
+  .pill{
+    border:1px solid var(--gold);
+    background:var(--cream);
+    padding:2.4mm 3.5mm;
+    font-size:10pt;
+    color:var(--navy);
+    display:flex; align-items:center; gap:7px;
+  }
+  .pill .n{
+    color:var(--gold); font-weight:700; font-style:italic;
+    min-width:18px; display:inline-block;
+  }
+
+  /* ---------- COVER ---------- */
+  .cover{
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(201,169,97,.13), transparent 55%),
+      radial-gradient(ellipse at 100% 100%, rgba(201,169,97,.10), transparent 50%),
+      linear-gradient(180deg, #0A1F3D 0%, #0E2549 60%, #0A1F3D 100%);
+    color:var(--cream);
+  }
+  .cover .inner{ color:var(--cream); }
+  .cover .runhead{ color:var(--cream); }
+  .cover .runhead .section{ color:var(--gold-soft); }
+  .cover .runfoot{ color:var(--cream); }
+  .cover .runfoot .doc{ color:var(--gold-soft); }
+
+  .cover-mark{
+    display:flex; align-items:center; gap:10px;
+    color:var(--gold); letter-spacing:.32em;
+    font-size:9.5pt; text-transform:uppercase;
+  }
+  .cover-rule{
+    width:60mm; height:1px; background:var(--gold);
+    margin:14mm 0 10mm;
+  }
+  .cover-title{
+    font-family:"Times New Roman", Times, serif;
+    font-size:64pt;
+    line-height:1.0;
+    letter-spacing:-.01em;
+    color:var(--cream);
+    font-weight:700;
+  }
+  .cover-title .amp{ color:var(--gold); font-style:italic; font-weight:400; }
+  .cover-sub{
+    margin-top:10mm;
+    font-style:italic;
+    font-size:18pt;
+    color:var(--gold);
+    line-height:1.3;
+    max-width:155mm;
+  }
+  .cover-meta{
+    margin-top:auto;
+    padding-top:8mm;
+    border-top:1px solid rgba(201,169,97,.45);
+    display:flex; justify-content:space-between; align-items:flex-end;
+    font-size:10pt;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+  .cover-meta .right{ color:var(--gold-soft); font-style:italic; letter-spacing:.1em; text-transform:none; }
+
+  .cover-corner{
+    position:absolute;
+    right:18mm; top:50mm;
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    font-size:9pt;
+    letter-spacing:.4em;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+
+  /* ---------- TOC ---------- */
+  .toc-list{ margin-top:4mm; }
+  .toc-row{
+    display:flex; align-items:baseline;
+    padding:3.2mm 0;
+    border-bottom:1px dotted var(--rule);
+    font-size:11.5pt;
+    color:var(--navy);
+  }
+  .toc-row .num{
+    color:var(--gold);
+    font-style:italic;
+    width:14mm;
+    font-size:11pt;
+  }
+  .toc-row .name{
+    flex:1;
+    font-weight:700;
+    letter-spacing:.005em;
+  }
+  .toc-row .name span.sub{
+    display:block;
+    font-weight:400;
+    font-style:italic;
+    color:var(--muted);
+    font-size:9.8pt;
+    margin-top:.5mm;
+  }
+  .toc-row .pg{
+    color:var(--gold);
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    width:18mm;
+    text-align:right;
+  }
+
+  /* ---------- KEY-FINDING BLOCKS (executive summary) ---------- */
+  .ek{
+    border-top:1px solid var(--rule);
+    padding-top:3mm;
+    margin-top:3.5mm;
+  }
+  .ek:first-of-type{ border-top:none; padding-top:0; margin-top:0; }
+  .ek h4{
+    font-size:11.5pt;
+    color:var(--navy);
+    margin-bottom:1.5mm;
+    line-height:1.25;
+  }
+  .ek h4 .num{
+    color:var(--gold);
+    font-style:italic;
+    font-weight:400;
+    margin-right:6px;
+  }
+  .ek p{ font-size:10.2pt; line-height:1.5; }
+  .ek ul{
+    margin:1.5mm 0 0 6mm;
+    font-size:10pt;
+    line-height:1.5;
+  }
+  .ek ul li{ margin-bottom:.6mm; }
+  .ek ul li b{ color:var(--rust); }
+
+  /* ---------- TAKEAWAY CARD ---------- */
+  .take{
+    background:var(--cream);
+    border:1px solid var(--rule);
+    border-left:4px solid var(--gold);
+    padding:4mm 5mm;
+    margin-top:4mm;
+  }
+  .take:first-of-type{ margin-top:0; }
+  .take h3{
+    font-size:12.5pt;
+    color:var(--navy);
+    margin-bottom:2mm;
+  }
+  .take h3 .num{
+    color:var(--gold);
+    font-style:italic;
+    margin-right:6px;
+  }
+  .take p{ font-size:10pt; line-height:1.5; margin-bottom:1.5mm; }
+  .take ul{ margin:1mm 0 1mm 6mm; font-size:9.8pt; line-height:1.45; }
+  .take ul li b.rust{ color:var(--rust); }
+  .take ul li b.teal{ color:var(--teal); }
+
+  /* ---------- INDUSTRY TABLE ---------- */
+  table.ind th:nth-child(1){ width:38%; }
+  table.ind td:nth-child(1){ font-weight:700; color:var(--navy); }
+  table.ind td.strength small,
+  table.ind td.risk small{
+    display:block; font-weight:400; color:inherit; opacity:.85;
+    font-size:9pt;
+  }
+
+  /* ---------- COMPETENCY MINI-TABLE ---------- */
+  table.tb-bb th{ background:var(--navy); }
+  table.tb-bb td.bb-top{ color:var(--teal); font-weight:700; }
+  table.tb-bb td.bb-bot{ color:var(--rust); font-weight:700; }
+
+  /* ---------- THEME LIST ---------- */
+  .themes{ margin-top:3mm; }
+  .theme{
+    margin-top:2.6mm;
+    padding-left:6mm;
+    position:relative;
+    font-size:9.6pt;
+    line-height:1.45;
+  }
+  .theme:first-child{ margin-top:0; }
+  .theme::before{
+    content:"";
+    position:absolute; left:0; top:1.6mm;
+    width:3mm; height:3mm;
+    background:var(--gold);
+  }
+  .theme h4{
+    font-size:10.4pt;
+    color:var(--navy);
+    margin-bottom:.8mm;
+  }
+
+  /* ---------- ABOUT PAGE ---------- */
+  .about-hero{
+    background:linear-gradient(180deg,#0A1F3D 0%,#13294B 100%);
+    color:var(--cream);
+    padding:14mm 12mm;
+    margin-top:6mm;
+  }
+  .about-hero h2{
+    color:var(--cream);
+    font-size:28pt;
+    line-height:1.05;
+  }
+  .about-hero h2 .it{ color:var(--gold); font-style:italic; }
+  .about-hero p{
+    color:var(--gold-soft);
+    font-size:11pt;
+    margin-top:5mm;
+    line-height:1.55;
+    font-style:italic;
+    max-width:140mm;
+  }
+  .about-grid{
+    margin-top:7mm;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7mm;
+  }
+  .about-card{
+    border:1px solid var(--rule);
+    background:var(--cream);
+    padding:5mm 6mm;
+  }
+  .about-card h4{
+    font-size:10.5pt;
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    margin-bottom:2.5mm;
+  }
+  .about-card p{
+    font-size:10.2pt;
+    color:var(--ink);
+    line-height:1.5;
+  }
+  .about-foot{
+    margin-top:auto;
+    border-top:1px solid var(--rule);
+    padding-top:5mm;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:9.5pt;
+    color:var(--muted);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+  }
+  .about-foot strong{ color:var(--navy); }
+
+  /* ---------- METHODOLOGY DIAGRAM ---------- */
+  .meth-grid{
+    margin-top:3mm;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2.5mm;
+  }
+  .meth-tile{
+    border:1px solid var(--gold);
+    background:var(--cream);
+    padding:3mm 4mm;
+    font-size:10pt;
+    color:var(--navy);
+    display:flex; align-items:center; gap:8px;
+    line-height:1.25;
+  }
+  .meth-tile .n{
+    width:7mm; height:7mm;
+    background:var(--navy); color:var(--gold);
+    display:inline-flex; align-items:center; justify-content:center;
+    font-style:italic; font-weight:700;
+    font-size:10pt;
+    flex-shrink:0;
+  }
+
+  /* small print tweaks */
+  @media print{
+    html,body{ background:white; }
+    .page{ margin:0; box-shadow:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PAGE 1 — COVER
+     ============================================================ -->
+<section class="page cover">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">A Leadership Pipeline Study</div>
+  </div>
+
+  <div class="cover-corner">India&nbsp;·&nbsp;Eight Sectors&nbsp;·&nbsp;Three Levels</div>
+
+  <div class="inner">
+    <div class="cover-mark">
+      <span class="gold-dot"></span>
+      <span>Whitepaper&nbsp;·&nbsp;May 2026</span>
+    </div>
+    <div class="cover-rule"></div>
+
+    <h1 class="cover-title">
+      Bridging<br>
+      the<br>
+      <span class="amp">Pipeline.</span>
+    </h1>
+
+    <div class="cover-sub">
+      What India&rsquo;s leadership data really reveals &mdash;<br>
+      level by level, sector by sector, competency by competency.
+    </div>
+
+    <div class="cover-meta">
+      <div>May&nbsp;2026</div>
+      <div class="right">&copy; 2026, People Business. All rights reserved.</div>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">01<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 2 — TABLE OF CONTENTS
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">Contents</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">The Document</div>
+    <h2 class="section-title">Table of Contents.</h2>
+    <div class="gold-rule"></div>
+
+    <p class="lead" style="max-width:140mm;">
+      A thirteen-page reading of India&rsquo;s leadership pipeline &mdash; what is
+      strong, what is missing, and what must be built before vacancies force the issue.
+    </p>
+
+    <div class="toc-list" style="margin-top:8mm;">
+      <div class="toc-row">
+        <div class="num">01</div>
+        <div class="name">Executive Summary
+          <span class="sub">The four findings that frame the report.</span>
+        </div>
+        <div class="pg">03</div>
+      </div>
+      <div class="toc-row">
+        <div class="num">02</div>
+        <div class="name">Introduction &amp; Context
+          <span class="sub">Why succession matters in India today.</span>
+        </div>
+        <div class="pg">04 &ndash; 05</div>
+      </div>
+      <div class="toc-row">
+        <div class="num">03</div>
+        <div class="name">Research Methodology &amp; Framework
+          <span class="sub">Ten competencies. Three levels. One scale.</span>
+        </div>
+        <div class="pg">06</div>
+      </div>
+      <div class="toc-row">
+        <div class="num">04</div>
+        <div class="name">Key Insights &mdash; Senior Level
+          <span class="sub">A pipeline under pressure.</span>
+        </div>
+        <div class="pg">07</div>
+      </div>
+      <div class="toc-row">
+        <div class="num">05</div>
+        <div class="name">Key Insights &mdash; Middle Level
+          <span class="sub">Strong on execution, weak on strategy.</span>
+        </div>
+        <div class="pg">08</div>
+      </div>
+      <div class="toc-row">
+        <div class="num">06</div>
+        <div class="name">Key Insights &mdash; Junior Level
+          <span class="sub">A strong foundation that must be protected.</span>
+        </div>
+        <div class="pg">09</div>
+      </div>
+      <div class="toc-row">
+        <div class="num">07</div>
+        <div class="name">Industry &times; Competency Analysis
+          <span class="sub">Strengths and vulnerabilities, sector by sector.</span>
+        </div>
+        <div class="pg">10</div>
+      </div>
+      <div class="toc-row">
+        <div class="num">08</div>
+        <div class="name">Strategic Takeaways
+          <span class="sub">Five moves leaders can make now.</span>
+        </div>
+        <div class="pg">11 &ndash; 12</div>
+      </div>
+      <div class="toc-row">
+        <div class="num">09</div>
+        <div class="name">About People Business
+          <span class="sub">Who we are. How we work. Where to begin.</span>
+        </div>
+        <div class="pg">13</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">02<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 3 — EXECUTIVE SUMMARY
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">Executive Summary</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">Executive Summary</div>
+    <h2 class="section-title">Four findings that<br>frame the pipeline.</h2>
+    <div class="gold-rule"></div>
+
+    <div class="ek">
+      <h4><span class="num">01.</span> The senior pipeline is thin, and the pressure is concentrated in a few sectors.</h4>
+      <p>Only <strong>6.5%</strong> of senior leaders qualify as <em>Ready Now</em>. A further <strong>29.4%</strong> sit within a two- to three-year development window, which leaves <strong>64.1%</strong> who must stay in their current role. The shortage is not spread evenly. It concentrates in three sectors:</p>
+      <ul>
+        <li><b>Manufacturing &amp; Mobility</b> &mdash; 86.2% Stay in Current Role</li>
+        <li><b>Pharmaceuticals &amp; Healthcare</b> &mdash; 82.4% Stay in Current Role</li>
+        <li><b>IT &amp; Technology</b> &mdash; 74.5% Stay in Current Role</li>
+      </ul>
+    </div>
+
+    <div class="ek">
+      <h4><span class="num">02.</span> Leading Change and Digital Mindset &amp; Innovation are persistent gaps, not signs of inexperience.</h4>
+      <p>Both competencies sit at or near the bottom at every level we assessed &mdash; Junior, Middle, and Senior. A gap that holds steady from entry level to the top is not something tenure or on-the-job exposure will close on its own. It is an embedded capability shortfall, and closing it will need deliberate, sustained investment.</p>
+    </div>
+
+    <div class="ek">
+      <h4><span class="num">03.</span> The junior base is strong, but it weakens sharply at the first move into management.</h4>
+      <p>High Potential representation falls from <strong>54.4%</strong> at the Junior level to <strong>40.0%</strong> at the Middle level. Low Potential rises from <strong>8.6%</strong> to <strong>28.7%</strong> in the same step &mdash; a 20-point swing at exactly the stage where companies most need continuity. The pipeline thins at the move from individual contributor into manager, a transition most firms treat as routine. The data suggests it is one of the highest-risk moments in a career.</p>
+    </div>
+
+    <div class="ek">
+      <h4><span class="num">04.</span> People Leadership improves with seniority, but still falls short of where it needs to be.</h4>
+      <p>Scores rise as leaders progress, but in most industries they do not reach the level that signals reliable strength. In <strong>Energy (2.57)</strong>, <strong>Education (2.43)</strong>, and <strong>BFSI (2.65)</strong>, the very capability that builds talent in others remains weak. For any company hoping to grow its next generation of leaders from within, this is a serious problem.</p>
+    </div>
+
+    <div class="stat-row" style="margin-top:5mm;">
+      <div class="stat"><span class="n">6.5%</span><span class="l">Ready Now &mdash; Senior</span></div>
+      <div class="stat"><span class="n">40.0%</span><span class="l">High Potential &mdash; Middle</span></div>
+      <div class="stat"><span class="n">54.4%</span><span class="l">High Potential &mdash; Junior</span></div>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">03<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 4 — INTRODUCTION & CONTEXT (PART 1)
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">Introduction &amp; Context</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">Introduction &amp; Context &mdash; I</div>
+    <h2 class="section-title">Why this question<br>matters now.</h2>
+    <div class="gold-rule"></div>
+
+    <h3 class="block"><span class="num">i.</span>Why Succession Planning Matters</h3>
+    <div class="body">
+      <p>Every company depends on a steady supply of leaders. When that supply runs short, important decisions get made in a hurry, the wrong people get promoted, and senior roles stay empty for too long. Succession planning is built to prevent exactly this.</p>
+      <p>In simple terms, succession planning is the practice of identifying and developing the right people for senior roles long before those roles fall vacant. It is not a backup plan. It is a core part of how a well-run company maintains performance through the natural changes that happen at the top.</p>
+      <p>Globally, the case for it is well established. Firms that take succession seriously spend less on leadership turnover, fill key roles faster, and perform more consistently through transitions. Research from the World Economic Forum and McKinsey shows that companies with strong internal pipelines outperform their peers over the long run &mdash; not because of any single appointment, but because consistent leadership produces consistent results.</p>
+      <p>In India, the case is even stronger. The country is on track to become the world&rsquo;s third-largest economy by 2027. Financial services, manufacturing, pharmaceuticals, and infrastructure are all growing quickly, and each one needs leaders ready to step up. But senior roles are opening faster than companies can fill them from within. When a firm does not have a clear view of who is ready for the next level, it ends up making important appointments under pressure. Decisions made under pressure are rarely the right ones.</p>
+    </div>
+
+    <h3 class="block" style="margin-top:5mm;"><span class="num">ii.</span>Why This Paper Exists</h3>
+    <div class="body">
+      <p>People Business helps companies identify, assess, and develop their leaders. Across years of work with clients in eight industries, one question has come up again and again: <em>how well does the company actually understand its own pipeline?</em></p>
+      <p>The honest answer, in most cases, is <em>not well enough.</em> Companies have performance reviews and tenure records, but rarely a clear, competency-level picture of who is ready, who is close, and where the real gaps lie. Performance ratings tell you what someone has delivered. They do not tell you whether that person can lead at the next level.</p>
+    </div>
+
+    <div class="callout" style="margin-top:5mm;">
+      Build from within, or hire from outside? Hiring is faster, but new hires take time to settle, longer to become fully effective, and the pool of senior talent in the market is shrinking. Building from within takes time and investment &mdash; in return, it produces leaders who already understand the business, fit the culture, and are far less likely to fail.
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">04<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 5 — INTRODUCTION & CONTEXT (PART 2)
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">Introduction &amp; Context</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">Introduction &amp; Context &mdash; II</div>
+    <h2 class="section-title">The question this<br>study sets out to answer.</h2>
+    <div class="gold-rule"></div>
+
+    <p class="lead" style="max-width:155mm;">
+      &ldquo;How ready are companies in India to fill their leadership roles from within?&rdquo;
+    </p>
+
+    <div class="body" style="margin-top:4mm;">
+      <p>To answer this properly, People Business assessed professionals across eight industries and three organisational levels using the same standard. This means the findings can be compared directly across every sector and every group.</p>
+    </div>
+
+    <div class="two-col" style="margin-top:5mm;">
+      <div>
+        <h3 class="block">Industries Covered</h3>
+        <div class="pill-grid">
+          <div class="pill"><span class="n">01</span>BFSI</div>
+          <div class="pill"><span class="n">02</span>Consumer &amp; Retail</div>
+          <div class="pill"><span class="n">03</span>Education</div>
+          <div class="pill"><span class="n">04</span>Energy</div>
+          <div class="pill"><span class="n">05</span>Infrastructure &amp; EPC</div>
+          <div class="pill"><span class="n">06</span>IT &amp; Technology</div>
+          <div class="pill"><span class="n">07</span>Manufacturing &amp; Mobility</div>
+          <div class="pill"><span class="n">08</span>Pharma &amp; Healthcare</div>
+        </div>
+      </div>
+      <div>
+        <h3 class="block">Levels Assessed</h3>
+        <table class="compact" style="margin-top:3mm;">
+          <thead>
+            <tr><th>Level</th><th>Defined As</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b style="color:var(--navy);">Senior</b></td><td>Strategic decision-makers</td></tr>
+            <tr><td><b style="color:var(--navy);">Middle</b></td><td>Team managers</td></tr>
+            <tr><td><b style="color:var(--navy);">Junior</b></td><td>Individual contributors</td></tr>
+          </tbody>
+        </table>
+        <p class="body" style="margin-top:3mm; font-size:9.6pt; font-style:italic; color:var(--muted);">
+          Readiness is defined differently at each level &mdash; the assessment is designed to reflect that.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="block" style="margin-top:5mm;"><span class="num">A.</span>By Level</h3>
+    <div class="body">
+      <p>Succession planning is usually associated with senior leaders. That is correct, but not the full picture. Most gaps that appear at the top were already present years before &mdash; simply not noticed. For this reason, all three levels are assessed with the same level of detail. <strong>Senior</strong> leaders are measured using the <em>Succession Readiness Model</em>; <strong>Middle</strong> and <strong>Junior</strong> professionals are measured using the <em>Potential Model</em>, which captures both current capability and growth trajectory.</p>
+    </div>
+
+    <h3 class="block" style="margin-top:4mm;"><span class="num">B.</span>By Industry and Competency</h3>
+    <div class="body">
+      <p>The skills that make a strong leader in a technology firm are not always the same as those that make a strong leader on a manufacturing floor. The study compares ten core competencies against all eight industries, highlighting <span style="color:var(--teal);font-weight:700;">Primary Strengths</span> and <span style="color:var(--rust);font-weight:700;">Key Vulnerabilities</span> for every sector &mdash; so leaders can direct development spend with precision, not habit.</p>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">05<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 6 — RESEARCH METHODOLOGY & FRAMEWORK
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">Research Methodology</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">Research Methodology &amp; Framework</div>
+    <h2 class="section-title">Ten competencies.<br>Three levels. One scale.</h2>
+    <div class="gold-rule"></div>
+
+    <h3 class="block">The Ten Core Competencies</h3>
+    <div class="meth-grid">
+      <div class="meth-tile"><span class="n">1</span>Customer Focus</div>
+      <div class="meth-tile"><span class="n">2</span>Personal Effectiveness</div>
+      <div class="meth-tile"><span class="n">3</span>Building Relationships</div>
+      <div class="meth-tile"><span class="n">4</span>Execution Excellence</div>
+      <div class="meth-tile"><span class="n">5</span>Digital Mindset &amp; Innovation</div>
+      <div class="meth-tile"><span class="n">6</span>Problem Solving &amp; Decision Making</div>
+      <div class="meth-tile"><span class="n">7</span>Business Acumen</div>
+      <div class="meth-tile"><span class="n">8</span>People Leadership</div>
+      <div class="meth-tile"><span class="n">9</span>Leading Change</div>
+      <div class="meth-tile"><span class="n">10</span>Strategic Thinking</div>
+    </div>
+
+    <h3 class="block" style="margin-top:6mm;">Why These Ten?</h3>
+    <div class="body">
+      <p>Across years of work with companies in many industries and at every leadership level, these ten competencies have proved to be the most reliable indicators of leadership effectiveness and readiness for the next role. They cover two things at once: the skills needed to <strong>deliver results today</strong>, and the skills needed to <strong>lead through complexity and change</strong>. Strong succession planning calls for both.</p>
+      <p>Every participant was assessed against the same ten competencies, on the same <strong>1 to 5 scale</strong>. This ensures findings can be compared directly across levels, industries, and groups.</p>
+    </div>
+
+    <h3 class="block" style="margin-top:6mm;">Classification by Level</h3>
+    <table style="margin-top:2mm;">
+      <thead>
+        <tr><th style="width:22%;">Level</th><th>Classification Model</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b style="color:var(--navy);">Senior</b></td>
+          <td><b style="color:var(--gold);">Succession Readiness Model</b> &mdash; Ready Now / Ready in 1&ndash;2 Years / Ready in 2&ndash;3 Years / Stay in Current Role</td>
+        </tr>
+        <tr>
+          <td><b style="color:var(--navy);">Middle</b></td>
+          <td><b style="color:var(--gold);">Potential Model</b> &mdash; High Potential / Medium Potential / Low Potential</td>
+        </tr>
+        <tr>
+          <td><b style="color:var(--navy);">Junior</b></td>
+          <td><b style="color:var(--gold);">Potential Model</b> &mdash; High Potential / Medium Potential / Low Potential</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="margin-top:5mm;">
+      The same ten competencies, measured the same way, at every level &mdash; so the pipeline can be read as one continuous picture rather than three disconnected snapshots.
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">06<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 7 — KEY INSIGHTS: SENIOR LEVEL
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">Senior Level Insights</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">Key Insights &mdash; Senior Level</div>
+    <h2 class="section-title">A pipeline<br>under pressure.</h2>
+    <div class="gold-rule"></div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="block">Where Senior Leaders Lead and Lag</h3>
+        <table class="compact tb-bb" style="margin-top:2mm;">
+          <thead>
+            <tr><th>Top Competencies</th><th>Bottom Competencies</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="bb-top">People Leadership</td><td class="bb-bot">Digital Mindset &amp; Innovation</td></tr>
+            <tr><td class="bb-top">Problem Solving &amp; Decision Making</td><td class="bb-bot">Customer Focus</td></tr>
+            <tr><td class="bb-top">Personal Effectiveness</td><td class="bb-bot">Leading Change</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="block">Senior Readiness Snapshot</h3>
+        <div class="stat-row" style="grid-template-columns:1fr 1fr; gap:2.5mm; margin-top:2mm;">
+          <div class="stat"><span class="n" style="font-size:18pt;">6.5%</span><span class="l">Ready Now</span></div>
+          <div class="stat"><span class="n" style="font-size:18pt;">17.2%</span><span class="l">Ready in 1&ndash;2 Yrs</span></div>
+          <div class="stat"><span class="n" style="font-size:18pt;">12.2%</span><span class="l">Ready in 2&ndash;3 Yrs</span></div>
+          <div class="stat" style="background:var(--rust);"><span class="n" style="color:#FFE9D5;font-size:18pt;">64.1%</span><span class="l">Stay in Current Role</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="block" style="margin-top:6mm;">The Succession Readiness Framework</h3>
+    <table class="compact" style="margin-top:2mm;">
+      <thead>
+        <tr><th style="width:32%;">Readiness Category</th><th>Criteria</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b style="color:var(--teal);">Ready Now</b></td><td>At least 25% of competencies <em>At Strength</em> (3.5&ndash;5.0); none <em>At Development</em> (0&ndash;2.49).</td></tr>
+        <tr><td><b style="color:var(--navy);">Ready in 1&ndash;2 Years</b></td><td>At least 85% At Strength or Standard (2.5&ndash;3.49); no more than 15% At Development.</td></tr>
+        <tr><td><b style="color:var(--navy);">Ready in 2&ndash;3 Years</b></td><td>At least 70% At Strength or Standard; no more than 35% At Development.</td></tr>
+        <tr><td><b style="color:var(--rust);">Stay in Current Role</b></td><td>At least 35% At Development. Further development is needed before advancement is appropriate.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="block" style="margin-top:6mm;">A Severely Constrained Readiness Pool</h3>
+    <div class="body">
+      <p>Fewer than one in four senior leaders is in a position to take on a bigger role any time soon. Only <strong>6.5%</strong> qualify as <em>Ready Now</em>; a further <strong>29.4%</strong> sit within a multi-year development window; the remaining <strong>64.1%</strong> are classified <em>Stay in Current Role</em>.</p>
+    </div>
+
+    <h3 class="block" style="margin-top:4mm;">Energy Leads; Manufacturing and Pharma Lag the Furthest Behind</h3>
+    <div class="body">
+      <p><strong>Energy</strong> has the most balanced readiness profile at the Senior level &mdash; <strong>26.2%</strong> are <em>Ready Now</em>, with the rest spread reasonably across all four categories. <strong>Manufacturing &amp; Mobility (86.2%)</strong> and <strong>Pharmaceuticals &amp; Healthcare (82.4%)</strong> sit at the other end with the highest concentrations of unreadiness in the dataset. <strong>Infrastructure &amp; EPC</strong> records <strong>0.0% Ready Now</strong> &mdash; no senior leader currently ready for an immediate move up.</p>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">07<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 8 — KEY INSIGHTS: MIDDLE LEVEL
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">Middle Level Insights</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">Key Insights &mdash; Middle Level</div>
+    <h2 class="section-title">Strong on execution,<br>weak on strategy.</h2>
+    <div class="gold-rule"></div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="block">Operational Confidence, Pipeline Concerns</h3>
+        <table class="compact tb-bb" style="margin-top:2mm;">
+          <thead>
+            <tr><th>Top Competencies</th><th>Bottom Competencies</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="bb-top">Personal Effectiveness</td><td class="bb-bot">Leading Change</td></tr>
+            <tr><td class="bb-top">Business Acumen</td><td class="bb-bot">Strategic Thinking</td></tr>
+            <tr><td class="bb-top">Execution Excellence</td><td class="bb-bot">Building Relationships</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="block">Middle Potential Snapshot</h3>
+        <div class="stat-row" style="grid-template-columns:repeat(3,1fr); gap:2.5mm; margin-top:2mm;">
+          <div class="stat" style="background:var(--teal);"><span class="n" style="font-size:18pt; color:#E5F4F0;">40.0%</span><span class="l">High Potential</span></div>
+          <div class="stat"><span class="n" style="font-size:18pt;">31.3%</span><span class="l">Medium Potential</span></div>
+          <div class="stat" style="background:var(--rust);"><span class="n" style="font-size:18pt; color:#FFE9D5;">28.7%</span><span class="l">Low Potential</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="block" style="margin-top:6mm;">The Potential Framework &mdash; Middle Level</h3>
+    <table class="compact" style="margin-top:2mm;">
+      <thead>
+        <tr><th style="width:24%;">Category</th><th style="width:22%;">Score</th><th>Interpretation</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b style="color:var(--teal);">High Potential</b></td><td>3.0 and above</td><td>Strong capability; well-positioned to grow.</td></tr>
+        <tr><td><b style="color:var(--navy);">Medium Potential</b></td><td>2.5 to 2.99</td><td>Reasonable capability; targeted development needed.</td></tr>
+        <tr><td><b style="color:var(--rust);">Low Potential</b></td><td>Below 2.5</td><td>Meaningful development required.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="block" style="margin-top:6mm;">Where the Pipeline Narrows</h3>
+    <div class="body">
+      <p>At the Middle level, <strong>40.0%</strong> of assessed professionals are classified <em>High Potential</em>, <strong>31.3%</strong> <em>Medium</em>, and <strong>28.7%</strong> <em>Low</em>. This is a sharp drop from the Junior level, where High Potential stood at 54.4% and Low Potential at just 8.6%. <strong>High Potential has fallen by 14 percentage points</strong>, and <strong>Low Potential has nearly tripled</strong> &mdash; pointing to a real capability problem at the move from individual contributor into manager.</p>
+    </div>
+
+    <h3 class="block" style="margin-top:4mm;">Education and Manufacturing Show Strength; Consumer and Infrastructure Raise Concern</h3>
+    <div class="body">
+      <p><strong>Education (77.8%)</strong> and <strong>Manufacturing &amp; Mobility (66.7%)</strong> have the strongest High Potential pools. <strong>Infrastructure &amp; EPC</strong> presents a more concerning picture &mdash; a near-even split between High Potential (47.1%) and Low Potential (51.0%), suggesting a <em>divided</em> talent pool rather than steady development. <strong>Consumer &amp; Retail</strong> raises a similar concern, with <strong>44.3%</strong> of its Middle-level participants in Low Potential, well above the cross-industry average.</p>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">08<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 9 — KEY INSIGHTS: JUNIOR LEVEL
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">Junior Level Insights</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">Key Insights &mdash; Junior Level</div>
+    <h2 class="section-title">A strong foundation<br>that must be protected.</h2>
+    <div class="gold-rule"></div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="block">Commercial Strengths Lead, Future-Facing Skills Lag</h3>
+        <table class="compact tb-bb" style="margin-top:2mm;">
+          <thead>
+            <tr><th>Top Competencies</th><th>Bottom Competencies</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="bb-top">Business Acumen</td><td class="bb-bot">Leading Change</td></tr>
+            <tr><td class="bb-top">Personal Effectiveness</td><td class="bb-bot">Digital Mindset &amp; Innovation</td></tr>
+            <tr><td class="bb-top">Execution Excellence</td><td class="bb-bot">People Leadership</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="block">Junior Potential Snapshot</h3>
+        <div class="stat-row" style="grid-template-columns:repeat(3,1fr); gap:2.5mm; margin-top:2mm;">
+          <div class="stat" style="background:var(--teal);"><span class="n" style="font-size:18pt; color:#E5F4F0;">54.4%</span><span class="l">High Potential</span></div>
+          <div class="stat"><span class="n" style="font-size:18pt;">36.9%</span><span class="l">Medium Potential</span></div>
+          <div class="stat" style="background:var(--rust);"><span class="n" style="font-size:18pt; color:#FFE9D5;">8.6%</span><span class="l">Low Potential</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="block" style="margin-top:6mm;">The Potential Framework &mdash; Junior Level</h3>
+    <table class="compact" style="margin-top:2mm;">
+      <thead>
+        <tr><th style="width:24%;">Category</th><th style="width:22%;">Score</th><th>Interpretation</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b style="color:var(--teal);">High Potential</b></td><td>3.0 and above</td><td>Strong capability; well-positioned to grow.</td></tr>
+        <tr><td><b style="color:var(--navy);">Medium Potential</b></td><td>2.5 to 2.99</td><td>Reasonable capability; targeted development needed.</td></tr>
+        <tr><td><b style="color:var(--rust);">Low Potential</b></td><td>Below 2.5</td><td>Meaningful development required.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="block" style="margin-top:6mm;">A Strong Entry Point, With One Clear Warning</h3>
+    <div class="body">
+      <p>At the Junior level, <strong>54.4%</strong> are <em>High Potential</em>, <strong>36.9%</strong> <em>Medium</em>, and just <strong>8.6%</strong> <em>Low</em>. Most of the junior pipeline is on a positive growth trajectory &mdash; which makes the drop at the Middle level all the more important to address. The junior base is a real asset, but only if companies invest in development before attrition and the demands of first-time management start to erode it.</p>
+    </div>
+
+    <h3 class="block" style="margin-top:4mm;">BFSI and Consumer &amp; Retail Lead; Education Tells a Different Story</h3>
+    <div class="body">
+      <p><strong>BFSI (70.8%)</strong> has the highest share of High Potential professionals, with <strong>Consumer &amp; Retail (61.8%)</strong> close behind. <strong>Education</strong> tells a different story &mdash; the lowest High Potential share in the cohort at <strong>33.3%</strong>, and the highest Low Potential share at <strong>22.8%</strong>. This is worth paying attention to: the education sector shapes leadership capacity in the country at a foundational level.</p>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">09<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 10 — INDUSTRY × COMPETENCY ANALYSIS
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">Industry &times; Competency</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">Cross-Industry Capability Map</div>
+    <h2 class="section-title">Strengths and vulnerabilities,<br>sector by sector.</h2>
+    <div class="gold-rule"></div>
+
+    <table class="ind compact" style="margin-top:1mm;">
+      <thead>
+        <tr>
+          <th style="width:24%;">Industry</th>
+          <th style="width:38%;">Primary Strengths</th>
+          <th>Key Vulnerabilities</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>BFSI</td>
+          <td class="strength">Business Acumen <small>2.96</small> &middot; Customer Focus <small>2.94</small></td>
+          <td class="risk">Execution Excellence <small>2.57</small> &middot; People Leadership <small>2.65</small></td>
+        </tr>
+        <tr>
+          <td>Consumer &amp; Retail</td>
+          <td class="strength">Building Relationships <small>2.99</small> &middot; Personal Effectiveness <small>2.72</small></td>
+          <td class="risk">Business Acumen <small>2.20</small> &middot; Digital Mindset &amp; Innovation <small>2.20</small></td>
+        </tr>
+        <tr>
+          <td>Education</td>
+          <td class="strength">Business Acumen <small>2.81</small> &middot; Leading Change <small>2.81</small></td>
+          <td class="risk">Digital Mindset &amp; Innovation <small>2.32</small> &middot; People Leadership <small>2.43</small></td>
+        </tr>
+        <tr>
+          <td>Energy</td>
+          <td class="strength">Execution Excellence <small>2.92</small> &middot; Strategic Thinking <small>2.87</small></td>
+          <td class="risk">People Leadership <small>2.57</small> &middot; Personal Effectiveness <small>2.61</small></td>
+        </tr>
+        <tr>
+          <td>Infrastructure &amp; EPC</td>
+          <td class="strength">Business Acumen <small>3.11</small> &middot; Execution Excellence <small>2.89</small></td>
+          <td class="risk">Strategic Thinking <small>2.19</small> &middot; Leading Change <small>2.36</small></td>
+        </tr>
+        <tr>
+          <td>IT &amp; Technology</td>
+          <td class="strength">Execution Excellence <small>2.68</small> &middot; Personal Effectiveness <small>2.66</small></td>
+          <td class="risk">Digital Mindset &amp; Innovation <small>2.33</small> &middot; Leading Change <small>2.48</small></td>
+        </tr>
+        <tr>
+          <td>Manufacturing &amp; Mobility</td>
+          <td class="strength">Execution Excellence <small>2.94</small> &middot; Personal Effectiveness <small>2.70</small></td>
+          <td class="risk">Digital Mindset &amp; Innovation <small>2.09</small> &middot; Strategic Thinking <small>2.44</small></td>
+        </tr>
+        <tr>
+          <td>Pharma &amp; Healthcare</td>
+          <td class="strength">Building Relationships <small>3.14</small> &middot; Problem Solving &amp; Decision Making <small>2.86</small></td>
+          <td class="risk">Leading Change <small>1.98</small> &middot; Digital Mindset &amp; Innovation <small>2.25</small></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="block" style="margin-top:5mm;">Five Patterns That Define the Cross-Industry Landscape</h3>
+
+    <div class="themes">
+      <div class="theme">
+        <h4>1. Personal Effectiveness is a baseline, not a differentiator.</h4>
+        Scores hold steady across sectors &mdash; a stable foundation, but the floor of performance, not the ceiling.
+      </div>
+      <div class="theme">
+        <h4>2. Digital Mindset &amp; Innovation is a leadership problem, not a technology one.</h4>
+        A primary vulnerability in six of eight industries. Even IT &amp; Technology scores 2.33; Manufacturing the lowest at 2.09. The problem is mindset, not infrastructure.
+      </div>
+      <div class="theme">
+        <h4>3. Leading Change is the most common gap.</h4>
+        Pharma &amp; Healthcare scores 1.98 &mdash; the lowest single competency score in the entire study &mdash; at a time when every sector faces structural change.
+      </div>
+      <div class="theme">
+        <h4>4. Strong execution does not automatically produce strong strategy.</h4>
+        Manufacturing, Energy, and Infrastructure score high on Execution but lag on Strategic Thinking &mdash; very good at delivering plans, less equipped to set them.
+      </div>
+      <div class="theme">
+        <h4>5. People Leadership is the pipeline&rsquo;s quietest liability.</h4>
+        BFSI 2.65 &middot; Energy 2.57 &middot; Education 2.43. Where People Leadership is weak, succession risk does not add up &mdash; it multiplies.
+      </div>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">10<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 11 — STRATEGIC TAKEAWAYS (PART 1)
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">Strategic Takeaways</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">Strategic Takeaways &mdash; I</div>
+    <h2 class="section-title">Five moves leaders<br>can make now.</h2>
+    <div class="gold-rule"></div>
+
+    <div class="take">
+      <h3><span class="num">01.</span>Accelerate the Senior Readiness Cohort Before Vacancies Force the Issue</h3>
+      <p>With only <strong>6.5%</strong> of senior leaders qualifying as <em>Ready Now</em>, the top of the pipeline is dangerously thin. The sectors with the greatest immediate exposure are:</p>
+      <ul>
+        <li><b class="rust">Manufacturing &amp; Mobility</b> &mdash; 86.2% Stay in Current Role</li>
+        <li><b class="rust">Pharmaceuticals &amp; Healthcare</b> &mdash; 82.4% Stay in Current Role</li>
+        <li><b class="rust">IT &amp; Technology</b> &mdash; 74.5% Stay in Current Role</li>
+        <li><b class="rust">Infrastructure &amp; EPC</b> &mdash; 0.0% Ready Now</li>
+      </ul>
+      <p>The most useful short-term intervention sits with the <strong>Ready in 1&ndash;2 Years</strong> group (17.2%). Targeted stretch assignments, cross-functional exposure, and clear advancement criteria can shorten the timeline. For senior leaders with specific competency gaps, <em>Executive Coaching</em> offers a focused path that group programmes cannot match. <b class="teal">Energy</b> (26.2% Ready Now) is worth a closer look as a reference point.</p>
+    </div>
+
+    <div class="take">
+      <h3><span class="num">02.</span>Treat Leading Change and Digital Mindset as Enterprise-Wide Priorities</h3>
+      <p>Both competencies rank in the bottom three at every leadership level. The data confirms there is <em>no meaningful improvement with seniority</em> &mdash; these are deep-rooted gaps that will not close with experience alone.</p>
+      <table class="compact" style="margin:2mm 0;">
+        <thead><tr><th>Competency</th><th>Junior</th><th>Middle</th><th>Senior</th></tr></thead>
+        <tbody>
+          <tr><td><b style="color:var(--navy);">Leading Change</b></td><td class="num">2.25</td><td class="num">2.36</td><td class="num">2.67</td></tr>
+          <tr><td><b style="color:var(--navy);">Digital Mindset &amp; Innovation</b></td><td class="num">2.39</td><td class="num">2.66</td><td class="num">2.33</td></tr>
+        </tbody>
+      </table>
+      <p>Two sectors need urgent attention: <b class="rust">Pharma &amp; Healthcare</b> (Leading Change 1.98 &mdash; the lowest score in the study) and <b class="rust">Manufacturing &amp; Mobility</b> (Digital Mindset &amp; Innovation 2.09, in a sector going through significant technological change).</p>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">11<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 12 — STRATEGIC TAKEAWAYS (PART 2)
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">Strategic Takeaways</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">Strategic Takeaways &mdash; II</div>
+    <h2 class="section-title">Continued.</h2>
+    <div class="gold-rule"></div>
+
+    <div class="take">
+      <h3><span class="num">03.</span>Intervene Deliberately at the First Managerial Transition</h3>
+      <p>High Potential representation falls by <strong>14 percentage points</strong> between the Junior and Middle levels, while Low Potential rises by <strong>20 percentage points</strong>. Too consistent and too sharp to be explained by natural selection alone &mdash; this mostly reflects the absence of deliberate support at the moment professionals take on their first management role.</p>
+      <ul>
+        <li><b class="rust">Consumer &amp; Retail</b> &mdash; 44.3% Low Potential at the Middle level</li>
+        <li><b class="rust">Infrastructure &amp; EPC</b> &mdash; 51.0% Low Potential alongside 47.1% High Potential, pointing to a divided talent pool</li>
+      </ul>
+      <p>Strong first-time manager programmes, designed around the specific competency shifts this level demands, are one of the most direct and evidence-supported ways to halt the decline the data records.</p>
+    </div>
+
+    <div class="take">
+      <h3><span class="num">04.</span>Rebuild Commercial and Strategic Orientation at the Senior Level</h3>
+      <p>People Leadership rises with seniority (2.53 Junior &rarr; 3.11 Senior). Business Acumen moves the other way &mdash; falling from <strong>3.87</strong> at Junior to <strong>2.82</strong> at Senior. This inversion matters: the competency most directly tied to commercial judgement and strategic orientation gets weaker exactly at the level where those qualities matter most.</p>
+      <p>Senior development programmes should not be designed around team management alone. They must include focused work that rebuilds commercial orientation. Where Business Acumen gaps are individual-specific, executive coaching tends to work better than group programmes.</p>
+    </div>
+
+    <div class="take">
+      <h3><span class="num">05.</span>Treat People Leadership as a Strategic Investment, Not an Assumed Outcome</h3>
+      <p>People Leadership sits at the bottom in <strong>BFSI</strong>, <strong>Energy</strong>, and <strong>Education</strong>, and stays below reliable strength in most sectors even at Senior. Senior leaders who cannot develop, engage, and challenge the people beneath them <em>actively constrain</em> the pipeline they are meant to be building.</p>
+      <p>The strongest pipeline outcomes come from two parallel tracks: <b class="teal">leadership development journeys</b> that build People Leadership as a measurable capability across the hierarchy, and <b class="teal">succession planning processes</b> that explicitly link individual growth to pipeline outcomes &mdash; designed together, not in isolation.</p>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">12<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PAGE 13 — ABOUT PEOPLE BUSINESS
+     ============================================================ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gold-dot"></span><span>People&nbsp;Business</span></div>
+    <div class="section">About</div>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">About</div>
+    <h2 class="section-title">People Business.</h2>
+    <div class="gold-rule"></div>
+
+    <div class="about-hero">
+      <h2>We help companies <span class="it">identify, assess,<br>and develop</span> their leaders.</h2>
+      <p>Across years of work with clients in eight industries and at every level of the hierarchy, one principle has guided everything we do: leadership decisions get better when they are informed by evidence, not opinion.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <h4>What We Do</h4>
+        <p>Leadership assessments, succession readiness studies, executive coaching, and first-time manager programmes &mdash; each grounded in the same competency framework used in this report, so insight at the individual level translates directly into action at the pipeline level.</p>
+      </div>
+      <div class="about-card">
+        <h4>How We Work</h4>
+        <p>We start with data, not templates. Every engagement begins with an honest, evidence-based picture of where the organisation stands today &mdash; sector by sector, level by level, competency by competency &mdash; and builds development from that foundation.</p>
+      </div>
+      <div class="about-card">
+        <h4>Who We Serve</h4>
+        <p>Listed and family-led companies across BFSI, Consumer &amp; Retail, Education, Energy, Infrastructure &amp; EPC, IT &amp; Technology, Manufacturing &amp; Mobility, and Pharmaceuticals &amp; Healthcare.</p>
+      </div>
+      <div class="about-card">
+        <h4>Where to Begin</h4>
+        <p>If your organisation is preparing for a leadership transition, building a first-time manager cohort, or asking how ready its pipeline really is &mdash; we would welcome a conversation. The data in this report is only useful when it becomes a starting point.</p>
+      </div>
+    </div>
+
+    <div class="about-foot">
+      <div><strong>People Business</strong> &nbsp;&middot;&nbsp; Bridging the Pipeline &nbsp;&middot;&nbsp; May 2026</div>
+      <div>&copy; 2026 People Business</div>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <div class="doc">Bridging the Pipeline</div>
+    <div class="pg">13<span class="slash">/</span>13</div>
+  </div>
+</section>
+
+</body>
+</html>
